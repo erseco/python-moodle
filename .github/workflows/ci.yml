@@ -51,7 +51,8 @@ jobs:
         run: make docs
 
   unit:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not available on Ubuntu 26.04.
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -75,7 +76,8 @@ jobs:
         run: make test-unit
 
   integration:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not available on Ubuntu 26.04.
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     needs:
       - lint
       - unit
