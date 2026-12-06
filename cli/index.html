@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -16,6 +18,7 @@
       
       
       
+      
         <link rel="prev" href="../getting-started/quickstart/">
       
       
@@ -26,7 +29,7 @@
       
       
       <link rel="icon" href="../images/favicon.png">
-      <meta name="generator" content="zensical-0.0.71">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -37,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e442bf79.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
         
         <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -105,9 +109,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -132,7 +137,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -142,7 +147,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -159,9 +164,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
@@ -3227,7 +3233,7 @@
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>course_id</code>: ID of the course to show.  [required]</li>
+<li><code>course_id &lt;int&gt;</code>: ID of the course to show.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3271,7 +3277,7 @@
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>course_id</code>: ID of the course to delete.  [required]</li>
+<li><code>course_id &lt;int&gt;</code>: ID of the course to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3326,7 +3332,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>category_id</code>: ID of the category to delete.  [required]</li>
+<li><code>category_id &lt;int&gt;</code>: ID of the category to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3368,7 +3374,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>section_id</code>: ID of the section to show.  [required]</li>
+<li><code>section_id &lt;int&gt;</code>: ID of the section to show.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3393,7 +3399,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>section_id</code>: ID of the section to delete.  [required]</li>
+<li><code>section_id &lt;int&gt;</code>: ID of the section to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3424,7 +3430,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the module (cmid) to delete.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the module (cmid) to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3437,7 +3443,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the module (cmid) to show.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the module (cmid) to show.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3493,7 +3499,7 @@ This operation uses a session key (sesskey).</p>
 <li><code>--course-id &lt;int&gt;</code>: ID of the course to add the SCORM to.  [required]</li>
 <li><code>--section-id &lt;int&gt;</code>: ID of the section to add the SCORM to.  [required]</li>
 <li><code>--name &lt;str&gt;</code>: Name of the SCORM package.  [required]</li>
-<li><code>--file &lt;filename&gt;</code>: Path to the SCORM package .zip file.  [required]</li>
+<li><code>--file &lt;FileText&gt;</code>: Path to the SCORM package .zip file.  [required]</li>
 <li><code>--intro &lt;str&gt;</code>: Introduction or description for the SCORM.</li>
 <li><code>--output &lt;table|json|yaml|csv&gt;</code>: Output format: table, json, or yaml.  [default: table]</li>
 <li><code>--dry-run</code>: Preview the SCORM package that would be added without uploading it.</li>
@@ -3533,7 +3539,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the label module to edit.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the label module to edit.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3549,7 +3555,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the module (cmid) to rename.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the module (cmid) to rename.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3604,7 +3610,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>user_id</code>: ID of the user to delete.  [required]</li>
+<li><code>user_id &lt;int&gt;</code>: ID of the user to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3663,7 +3669,7 @@ This operation uses a session key (sesskey).</p>
 <li><code>--section-id &lt;int&gt;</code>: ID of the section to add the folder to.  [required]</li>
 <li><code>--name &lt;str&gt;</code>: Name of the new folder.  [required]</li>
 <li><code>--intro &lt;str&gt;</code>: Introduction or description for the folder (HTML supported).</li>
-<li><code>--file &lt;filename&gt;</code>: Path to a file to include. Can be used multiple times.</li>
+<li><code>--file &lt;list[FileText]&gt;</code>: Path to a file to include. Can be used multiple times.</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
 <h3 id="python-moodle-folders-delete"><code>python-moodle folders delete</code><a class="headerlink" href="#python-moodle-folders-delete" title="Permanent link">&para;</a></h3>
@@ -3673,7 +3679,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the folder module (cmid) to delete.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the folder module (cmid) to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3687,7 +3693,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the folder module (cmid) to inspect.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the folder module (cmid) to inspect.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3701,7 +3707,7 @@ This operation uses a session key (sesskey).</p>
 <p><strong>Options</strong>:</p>
 <ul>
 <li><code>--cmid &lt;int&gt;</code>: ID of the folder to add the file to.  [required]</li>
-<li><code>--file &lt;filename&gt;</code>: Path of the local file to upload.  [required]</li>
+<li><code>--file &lt;FileText&gt;</code>: Path of the local file to upload.  [required]</li>
 <li><code>--subfolder &lt;str&gt;</code>: Path to the subfolder inside the Moodle folder (e.g., &#x27;/scorms/&#x27;). Must start and end with &#x27;/&#x27;.  [default: /]</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
@@ -3753,7 +3759,7 @@ This operation uses a session key (sesskey).</p>
 <li><code>--course-id &lt;int&gt;</code>: ID of the course to add the page to.  [required]</li>
 <li><code>--section-id &lt;int&gt;</code>: ID of the section to add the page to.  [required]</li>
 <li><code>--name &lt;str&gt;</code>: Name/title of the page.  [required]</li>
-<li><code>--file &lt;filename&gt;</code>: Path to a file containing the HTML content.  [required]</li>
+<li><code>--file &lt;FileText&gt;</code>: Path to a file containing the HTML content.  [required]</li>
 <li><code>--intro &lt;str&gt;</code>: Introduction or description for the page.</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
@@ -3764,7 +3770,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the page module (cmid) to delete.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the page module (cmid) to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3795,7 +3801,7 @@ This operation uses a session key (sesskey).</p>
 <li><code>--course-id &lt;int&gt;</code>: ID of the course to add the resource to.  [required]</li>
 <li><code>--section-id &lt;int&gt;</code>: ID of the section to add the resource to.  [required]</li>
 <li><code>--name &lt;str&gt;</code>: Name/title of the resource.  [required]</li>
-<li><code>--file &lt;filename&gt;</code>: Path to the file to upload.  [required]</li>
+<li><code>--file &lt;FileText&gt;</code>: Path to the file to upload.  [required]</li>
 <li><code>--intro &lt;str&gt;</code>: Introduction or description for the resource.</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
@@ -3806,7 +3812,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the resource module (cmid) to delete.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the resource module (cmid) to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3848,7 +3854,7 @@ This operation uses a session key (sesskey).</p>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
-<li><code>cmid</code>: ID of the URL module (cmid) to delete.  [required]</li>
+<li><code>cmid &lt;int&gt;</code>: ID of the URL module (cmid) to delete.  [required]</li>
 </ul>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3983,10 +3989,11 @@ This operation uses a session key (sesskey).</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","search.share","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","search.share","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
     
   </body>
