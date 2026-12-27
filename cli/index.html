@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../images/favicon.png">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -40,7 +40,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -67,7 +67,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -332,6 +332,54 @@
   
   
     <li class="md-tabs__item">
+      <a href="../provisioning/" class="md-tabs__link">
+        
+  
+  Course provisioning
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../enrolments/" class="md-tabs__link">
+        
+  
+  Enrolments and groups
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../reports/" class="md-tabs__link">
+        
+  
+  Reports
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../development/" class="md-tabs__link">
         
   
@@ -510,7 +558,7 @@
   <span class="md-ellipsis">
     
   
-  Getting Started
+  Getting started
 
     
   </span>
@@ -676,6 +724,39 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle plan</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle apply</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle export</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#python-moodle-courses" class="md-nav__link">
@@ -855,6 +936,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#python-moodle-sections-ensure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle sections ensure</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -899,6 +991,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>python-moodle modules list-types</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-modules-ensure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle modules ensure</code>
       </span>
     </span>
   </a>
@@ -1322,6 +1425,206 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>python-moodle doctor run</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-enrolments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle enrolments</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="python-moodle enrolments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-enrolments-enrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle enrolments enrol</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-enrolments-unenrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle enrolments unenrol</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="python-moodle groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-groups-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups list</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-groups-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups create</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-groups-add-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups add-member</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-groups-remove-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups remove-member</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-cohorts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="python-moodle cohorts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-cohorts-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts list</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-cohorts-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts create</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-cohorts-add-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts add-member</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-cohorts-remove-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts remove-member</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle reports</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="python-moodle reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-reports-grades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle reports grades</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-reports-completion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle reports completion</code>
       </span>
     </span>
   </a>
@@ -1827,6 +2130,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/provision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Provisioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -2304,6 +2634,114 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/enrolments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enrolments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Groups
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/cohorts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cohorts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -2362,6 +2800,84 @@
     
   
   Recipes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../provisioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Course provisioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enrolments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enrolments and groups
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reports
 
     
   </span>
@@ -2490,6 +3006,39 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle plan</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle apply</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle export</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#python-moodle-courses" class="md-nav__link">
@@ -2669,6 +3218,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#python-moodle-sections-ensure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle sections ensure</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2713,6 +3273,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>python-moodle modules list-types</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-modules-ensure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle modules ensure</code>
       </span>
     </span>
   </a>
@@ -3147,6 +3718,206 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#python-moodle-enrolments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle enrolments</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="python-moodle enrolments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-enrolments-enrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle enrolments enrol</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-enrolments-unenrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle enrolments unenrol</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="python-moodle groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-groups-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups list</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-groups-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups create</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-groups-add-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups add-member</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-groups-remove-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle groups remove-member</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-cohorts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="python-moodle cohorts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-cohorts-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts list</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-cohorts-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts create</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-cohorts-add-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts add-member</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-cohorts-remove-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle cohorts remove-member</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-moodle-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle reports</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="python-moodle reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-reports-grades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle reports grades</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-moodle-reports-completion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>python-moodle reports completion</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3174,7 +3945,7 @@
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
-<li><code>-e, --env &lt;str&gt;</code>: Environment to use: local | staging | prod (also respects MOODLE_ENV)  [default: local]</li>
+<li><code>-e, --env &lt;str&gt;</code>: Environment to use: local | staging | prod (also respects MOODLE_ENV)  [env var: MOODLE_ENV; default: local]</li>
 <li><code>-q, --quiet</code>: Suppress incidental status output (banners, progress/confirmation messages). The command&#x27;s primary result and any errors are still shown.</li>
 <li><code>--no-color</code>: Disable ANSI colors in table output. The NO_COLOR environment variable is also respected.</li>
 <li><code>-v, --verbose</code>: Enable verbose (INFO-level) diagnostics on stderr.</li>
@@ -3185,6 +3956,9 @@
 </ul>
 <p><strong>Commands</strong>:</p>
 <ul>
+<li><code>plan</code>: Compare a YAML, JSON or CSV manifest with...</li>
+<li><code>apply</code>: Create missing courses, sections, modules...</li>
+<li><code>export</code>: Export course settings and section names...</li>
 <li><code>courses</code>: Manage courses: list, show, create, delete.</li>
 <li><code>categories</code>: Manage course categories: list, create,...</li>
 <li><code>sections</code>: Manage course sections: list, show,...</li>
@@ -3197,11 +3971,58 @@
 <li><code>urls</code>: Manage URL modules: create and delete...</li>
 <li><code>site</code>: Get site information.</li>
 <li><code>doctor</code>: Diagnose connectivity, credentials, and...</li>
+<li><code>enrolments</code>: Manage manual course enrolments via REST.</li>
+<li><code>groups</code>: Manage course groups and membership via REST.</li>
+<li><code>cohorts</code>: Manage cohorts and membership via REST.</li>
+<li><code>reports</code>: Read grades and activity completion via REST.</li>
+</ul>
+<h2 id="python-moodle-plan"><code>python-moodle plan</code><a class="headerlink" href="#python-moodle-plan" title="Permanent link">&para;</a></h2>
+<p>Compare a YAML, JSON or CSV manifest with Moodle without writing.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>plan<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>manifest<span class="o">}</span>
+</span></code></pre></div>
+<p><strong>Arguments</strong>:</p>
+<ul>
+<li><code>manifest &lt;file&gt;</code>: [required]</li>
+</ul>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h2 id="python-moodle-apply"><code>python-moodle apply</code><a class="headerlink" href="#python-moodle-apply" title="Permanent link">&para;</a></h2>
+<p>Create missing courses, sections, modules and manual enrolments.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>apply<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>manifest<span class="o">}</span>
+</span></code></pre></div>
+<p><strong>Arguments</strong>:</p>
+<ul>
+<li><code>manifest &lt;file&gt;</code>: [required]</li>
+</ul>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--force</code>: Skip confirmation.</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h2 id="python-moodle-export"><code>python-moodle export</code><a class="headerlink" href="#python-moodle-export" title="Permanent link">&para;</a></h2>
+<p>Export course settings and section names as YAML or JSON.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>course_id<span class="o">}</span>
+</span></code></pre></div>
+<p><strong>Arguments</strong>:</p>
+<ul>
+<li><code>course_id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+</ul>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: yaml]</li>
+<li><code>--help</code>: Show this message and exit.</li>
 </ul>
 <h2 id="python-moodle-courses"><code>python-moodle courses</code><a class="headerlink" href="#python-moodle-courses" title="Permanent link">&para;</a></h2>
 <p>Manage courses: list, show, create, delete.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3218,7 +4039,7 @@
 <h3 id="python-moodle-courses-list"><code>python-moodle courses list</code><a class="headerlink" href="#python-moodle-courses-list" title="Permanent link">&para;</a></h3>
 <p>Lists all available courses.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3229,7 +4050,7 @@
 <h3 id="python-moodle-courses-show"><code>python-moodle courses show</code><a class="headerlink" href="#python-moodle-courses-show" title="Permanent link">&para;</a></h3>
 <p>Shows a detailed summary of a specific course, including its sections and modules.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>show<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>course_id<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>show<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>course_id<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3243,7 +4064,7 @@
 <h3 id="python-moodle-courses-create"><code>python-moodle courses create</code><a class="headerlink" href="#python-moodle-courses-create" title="Permanent link">&para;</a></h3>
 <p>Creates a new course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3259,7 +4080,7 @@
 <h3 id="python-moodle-courses-ensure"><code>python-moodle courses ensure</code><a class="headerlink" href="#python-moodle-courses-ensure" title="Permanent link">&para;</a></h3>
 <p>Ensures a course with the given shortname exists (create if missing).</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>ensure<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>ensure<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3273,7 +4094,7 @@
 <h3 id="python-moodle-courses-delete"><code>python-moodle courses delete</code><a class="headerlink" href="#python-moodle-courses-delete" title="Permanent link">&para;</a></h3>
 <p>Deletes a course by its ID.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>course_id<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>courses<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>course_id<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3289,7 +4110,7 @@
 <h2 id="python-moodle-categories"><code>python-moodle categories</code><a class="headerlink" href="#python-moodle-categories" title="Permanent link">&para;</a></h2>
 <p>Manage course categories: list, create, delete.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>categories<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>categories<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3304,7 +4125,7 @@
 <h3 id="python-moodle-categories-list"><code>python-moodle categories list</code><a class="headerlink" href="#python-moodle-categories-list" title="Permanent link">&para;</a></h3>
 <p>Lists all available course categories.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>categories<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>categories<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3316,7 +4137,7 @@
 <p>Creates a new course category.
 This operation uses a session key (sesskey) and does not require a webservice token.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>categories<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>categories<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3328,7 +4149,7 @@ This operation uses a session key (sesskey) and does not require a webservice to
 <p>Deletes a course category by its ID. The category must be empty.
 This operation uses a session key (sesskey).</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>categories<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>category_id<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>categories<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>category_id<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3342,7 +4163,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-sections"><code>python-moodle sections</code><a class="headerlink" href="#python-moodle-sections" title="Permanent link">&para;</a></h2>
 <p>Manage course sections: list, show, create, delete.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3354,11 +4175,12 @@ This operation uses a session key (sesskey).</p>
 <li><code>show</code>: Shows detailed information of a specific...</li>
 <li><code>create</code>: Creates a new section at the end of a course.</li>
 <li><code>delete</code>: Deletes a specific section by its ID.</li>
+<li><code>ensure</code>: Create a named topic section if it is...</li>
 </ul>
 <h3 id="python-moodle-sections-list"><code>python-moodle sections list</code><a class="headerlink" href="#python-moodle-sections-list" title="Permanent link">&para;</a></h3>
 <p>Lists a summary of all sections in a specific course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3370,7 +4192,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-sections-show"><code>python-moodle sections show</code><a class="headerlink" href="#python-moodle-sections-show" title="Permanent link">&para;</a></h3>
 <p>Shows detailed information of a specific section, including its modules.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>show<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>section_id<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>show<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>section_id<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3385,7 +4207,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-sections-create"><code>python-moodle sections create</code><a class="headerlink" href="#python-moodle-sections-create" title="Permanent link">&para;</a></h3>
 <p>Creates a new section at the end of a course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3395,7 +4217,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-sections-delete"><code>python-moodle sections delete</code><a class="headerlink" href="#python-moodle-sections-delete" title="Permanent link">&para;</a></h3>
 <p>Deletes a specific section by its ID.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>section_id<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>section_id<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3406,10 +4228,23 @@ This operation uses a session key (sesskey).</p>
 <li><code>--course-id &lt;int&gt;</code>: ID of the course the section belongs to.  [required]</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
+<h3 id="python-moodle-sections-ensure"><code>python-moodle sections ensure</code><a class="headerlink" href="#python-moodle-sections-ensure" title="Permanent link">&para;</a></h3>
+<p>Create a named topic section if it is missing.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>sections<span class="w"> </span>ensure<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--course-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--name &lt;str&gt;</code>: [required]</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--dry-run</code></li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
 <h2 id="python-moodle-modules"><code>python-moodle modules</code><a class="headerlink" href="#python-moodle-modules" title="Permanent link">&para;</a></h2>
 <p>Manage course modules (resources/activities) like labels, SCORMs, etc.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3420,13 +4255,14 @@ This operation uses a session key (sesskey).</p>
 <li><code>delete</code>: Delete any module by its course module ID.</li>
 <li><code>show</code>: Show detailed information for a specific...</li>
 <li><code>list-types</code>: List module types that can be added to a...</li>
+<li><code>ensure</code>: Create a module only when its type and...</li>
 <li><code>add</code>: Add a new module to a course.</li>
 <li><code>edit</code>: Edit existing course modules (labels,...</li>
 </ul>
 <h3 id="python-moodle-modules-delete"><code>python-moodle modules delete</code><a class="headerlink" href="#python-moodle-modules-delete" title="Permanent link">&para;</a></h3>
 <p>Delete any module by its course module ID.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3439,7 +4275,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-modules-show"><code>python-moodle modules show</code><a class="headerlink" href="#python-moodle-modules-show" title="Permanent link">&para;</a></h3>
 <p>Show detailed information for a specific module.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>show<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>show<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3453,7 +4289,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-modules-list-types"><code>python-moodle modules list-types</code><a class="headerlink" href="#python-moodle-modules-list-types" title="Permanent link">&para;</a></h3>
 <p>List module types that can be added to a course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>list-types<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>list-types<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3461,10 +4297,30 @@ This operation uses a session key (sesskey).</p>
 <li><code>--output &lt;table|json|yaml|csv&gt;</code>: Output format: table, json, or yaml.  [default: table]</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
+<h3 id="python-moodle-modules-ensure"><code>python-moodle modules ensure</code><a class="headerlink" href="#python-moodle-modules-ensure" title="Permanent link">&para;</a></h3>
+<p>Create a module only when its type and name are absent from this section.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>ensure<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>kind<span class="o">}</span>
+</span></code></pre></div>
+<p><strong>Arguments</strong>:</p>
+<ul>
+<li><code>kind &lt;str&gt;</code>: label, folder, resource or scorm  [required]</li>
+</ul>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--course-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--section-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--name &lt;str&gt;</code>: [required]</li>
+<li><code>--html &lt;str&gt;</code></li>
+<li><code>--file &lt;file&gt;</code></li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--dry-run</code></li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
 <h3 id="python-moodle-modules-add"><code>python-moodle modules add</code><a class="headerlink" href="#python-moodle-modules-add" title="Permanent link">&para;</a></h3>
 <p>Add a new module to a course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3473,13 +4329,13 @@ This operation uses a session key (sesskey).</p>
 <p><strong>Commands</strong>:</p>
 <ul>
 <li><code>label</code>: Add a new label to a course section.</li>
-<li><code>scorm</code>: Add a new SCORM package to a course section.</li>
+<li><code>scorm</code>: Upload SCORM via web services when a token...</li>
 <li><code>assign</code>: Add a new assignment to a course section.</li>
 </ul>
 <h4 id="python-moodle-modules-add-label"><code>python-moodle modules add label</code><a class="headerlink" href="#python-moodle-modules-add-label" title="Permanent link">&para;</a></h4>
 <p>Add a new label to a course section.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>add<span class="w"> </span>label<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>add<span class="w"> </span>label<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3490,16 +4346,16 @@ This operation uses a session key (sesskey).</p>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
 <h4 id="python-moodle-modules-add-scorm"><code>python-moodle modules add scorm</code><a class="headerlink" href="#python-moodle-modules-add-scorm" title="Permanent link">&para;</a></h4>
-<p>Add a new SCORM package to a course section.</p>
+<p>Upload SCORM via web services when a token exists or via the web session.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>add<span class="w"> </span>scorm<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>add<span class="w"> </span>scorm<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
 <li><code>--course-id &lt;int&gt;</code>: ID of the course to add the SCORM to.  [required]</li>
 <li><code>--section-id &lt;int&gt;</code>: ID of the section to add the SCORM to.  [required]</li>
 <li><code>--name &lt;str&gt;</code>: Name of the SCORM package.  [required]</li>
-<li><code>--file &lt;FileText&gt;</code>: Path to the SCORM package .zip file.  [required]</li>
+<li><code>--file &lt;file&gt;</code>: Path to the SCORM package .zip file.  [required]</li>
 <li><code>--intro &lt;str&gt;</code>: Introduction or description for the SCORM.</li>
 <li><code>--output &lt;table|json|yaml|csv&gt;</code>: Output format: table, json, or yaml.  [default: table]</li>
 <li><code>--dry-run</code>: Preview the SCORM package that would be added without uploading it.</li>
@@ -3508,7 +4364,7 @@ This operation uses a session key (sesskey).</p>
 <h4 id="python-moodle-modules-add-assign"><code>python-moodle modules add assign</code><a class="headerlink" href="#python-moodle-modules-add-assign" title="Permanent link">&para;</a></h4>
 <p>Add a new assignment to a course section.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>add<span class="w"> </span>assign<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>add<span class="w"> </span>assign<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3521,7 +4377,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-modules-edit"><code>python-moodle modules edit</code><a class="headerlink" href="#python-moodle-modules-edit" title="Permanent link">&para;</a></h3>
 <p>Edit existing course modules (labels, SCORMs, etc.)</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>edit<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>edit<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3535,7 +4391,7 @@ This operation uses a session key (sesskey).</p>
 <h4 id="python-moodle-modules-edit-label"><code>python-moodle modules edit label</code><a class="headerlink" href="#python-moodle-modules-edit-label" title="Permanent link">&para;</a></h4>
 <p>Edit an existing label module.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>edit<span class="w"> </span>label<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>edit<span class="w"> </span>label<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3551,7 +4407,7 @@ This operation uses a session key (sesskey).</p>
 <h4 id="python-moodle-modules-edit-name"><code>python-moodle modules edit name</code><a class="headerlink" href="#python-moodle-modules-edit-name" title="Permanent link">&para;</a></h4>
 <p>Edit the name of any module.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>edit<span class="w"> </span>name<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>modules<span class="w"> </span>edit<span class="w"> </span>name<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3565,7 +4421,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-users"><code>python-moodle users</code><a class="headerlink" href="#python-moodle-users" title="Permanent link">&para;</a></h2>
 <p>Manage Moodle users: list, create, delete.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>users<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>users<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3580,7 +4436,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-users-list"><code>python-moodle users list</code><a class="headerlink" href="#python-moodle-users-list" title="Permanent link">&para;</a></h3>
 <p>Lists users enrolled in a specific course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>users<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>users<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3592,7 +4448,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-users-create"><code>python-moodle users create</code><a class="headerlink" href="#python-moodle-users-create" title="Permanent link">&para;</a></h3>
 <p>Creates a new user in Moodle.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>users<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>users<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3606,7 +4462,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-users-delete"><code>python-moodle users delete</code><a class="headerlink" href="#python-moodle-users-delete" title="Permanent link">&para;</a></h3>
 <p>Deletes a user from Moodle by their ID.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>users<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>user_id<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>users<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>user_id<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3620,7 +4476,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-admin"><code>python-moodle admin</code><a class="headerlink" href="#python-moodle-admin" title="Permanent link">&para;</a></h2>
 <p>Moodle site administration tasks.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>admin<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>admin<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3633,7 +4489,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-admin-enable-webservice"><code>python-moodle admin enable-webservice</code><a class="headerlink" href="#python-moodle-admin-enable-webservice" title="Permanent link">&para;</a></h3>
 <p>Activates a web service in Moodle. Requires administrator permissions.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>admin<span class="w"> </span>enable-webservice<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>admin<span class="w"> </span>enable-webservice<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3643,7 +4499,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-folders"><code>python-moodle folders</code><a class="headerlink" href="#python-moodle-folders" title="Permanent link">&para;</a></h2>
 <p>Manage folder modules: create, delete, and manage their content.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3661,7 +4517,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-folders-add"><code>python-moodle folders add</code><a class="headerlink" href="#python-moodle-folders-add" title="Permanent link">&para;</a></h3>
 <p>Add a new folder to a course section, optionally with initial files.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3669,13 +4525,13 @@ This operation uses a session key (sesskey).</p>
 <li><code>--section-id &lt;int&gt;</code>: ID of the section to add the folder to.  [required]</li>
 <li><code>--name &lt;str&gt;</code>: Name of the new folder.  [required]</li>
 <li><code>--intro &lt;str&gt;</code>: Introduction or description for the folder (HTML supported).</li>
-<li><code>--file &lt;list[FileText]&gt;</code>: Path to a file to include. Can be used multiple times.</li>
+<li><code>--file &lt;list[Path]&gt;</code>: Path to a file to include. Can be used multiple times.</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
 <h3 id="python-moodle-folders-delete"><code>python-moodle folders delete</code><a class="headerlink" href="#python-moodle-folders-delete" title="Permanent link">&para;</a></h3>
 <p>Delete a folder module from a course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3689,7 +4545,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-folders-list-content"><code>python-moodle folders list-content</code><a class="headerlink" href="#python-moodle-folders-list-content" title="Permanent link">&para;</a></h3>
 <p>List the files and subdirectories inside a folder.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>list-content<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>list-content<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3702,19 +4558,19 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-folders-add-file"><code>python-moodle folders add-file</code><a class="headerlink" href="#python-moodle-folders-add-file" title="Permanent link">&para;</a></h3>
 <p>Add a file to an existing folder.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>add-file<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>add-file<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
 <li><code>--cmid &lt;int&gt;</code>: ID of the folder to add the file to.  [required]</li>
-<li><code>--file &lt;FileText&gt;</code>: Path of the local file to upload.  [required]</li>
+<li><code>--file &lt;file&gt;</code>: Path of the local file to upload.  [required]</li>
 <li><code>--subfolder &lt;str&gt;</code>: Path to the subfolder inside the Moodle folder (e.g., &#x27;/scorms/&#x27;). Must start and end with &#x27;/&#x27;.  [default: /]</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
 <h3 id="python-moodle-folders-delete-file"><code>python-moodle folders delete-file</code><a class="headerlink" href="#python-moodle-folders-delete-file" title="Permanent link">&para;</a></h3>
 <p>Delete a file from an existing folder.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>delete-file<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>delete-file<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3726,7 +4582,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-folders-rename-file"><code>python-moodle folders rename-file</code><a class="headerlink" href="#python-moodle-folders-rename-file" title="Permanent link">&para;</a></h3>
 <p>Rename a file inside an existing folder.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>rename-file<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>folders<span class="w"> </span>rename-file<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3738,7 +4594,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-pages"><code>python-moodle pages</code><a class="headerlink" href="#python-moodle-pages" title="Permanent link">&para;</a></h2>
 <p>Manage page modules: create and delete HTML pages.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>pages<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>pages<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3752,7 +4608,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-pages-add"><code>python-moodle pages add</code><a class="headerlink" href="#python-moodle-pages-add" title="Permanent link">&para;</a></h3>
 <p>Add a new page module with HTML content to a course section.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>pages<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>pages<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3766,7 +4622,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-pages-delete"><code>python-moodle pages delete</code><a class="headerlink" href="#python-moodle-pages-delete" title="Permanent link">&para;</a></h3>
 <p>Delete a page module from a course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>pages<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>pages<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3780,7 +4636,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-resources"><code>python-moodle resources</code><a class="headerlink" href="#python-moodle-resources" title="Permanent link">&para;</a></h2>
 <p>Manage resource modules: create and delete single-file resources.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>resources<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>resources<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3794,21 +4650,21 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-resources-add"><code>python-moodle resources add</code><a class="headerlink" href="#python-moodle-resources-add" title="Permanent link">&para;</a></h3>
 <p>Add a new resource (single file) to a course section.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>resources<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>resources<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
 <li><code>--course-id &lt;int&gt;</code>: ID of the course to add the resource to.  [required]</li>
 <li><code>--section-id &lt;int&gt;</code>: ID of the section to add the resource to.  [required]</li>
 <li><code>--name &lt;str&gt;</code>: Name/title of the resource.  [required]</li>
-<li><code>--file &lt;FileText&gt;</code>: Path to the file to upload.  [required]</li>
+<li><code>--file &lt;file&gt;</code>: Path to the file to upload.  [required]</li>
 <li><code>--intro &lt;str&gt;</code>: Introduction or description for the resource.</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
 <h3 id="python-moodle-resources-delete"><code>python-moodle resources delete</code><a class="headerlink" href="#python-moodle-resources-delete" title="Permanent link">&para;</a></h3>
 <p>Delete a resource module from a course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>resources<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>resources<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3822,7 +4678,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-urls"><code>python-moodle urls</code><a class="headerlink" href="#python-moodle-urls" title="Permanent link">&para;</a></h2>
 <p>Manage URL modules: create and delete external links.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>urls<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>urls<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3836,7 +4692,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-urls-add"><code>python-moodle urls add</code><a class="headerlink" href="#python-moodle-urls-add" title="Permanent link">&para;</a></h3>
 <p>Add a new URL module to a course section.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>urls<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>urls<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3850,7 +4706,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-urls-delete"><code>python-moodle urls delete</code><a class="headerlink" href="#python-moodle-urls-delete" title="Permanent link">&para;</a></h3>
 <p>Delete a URL module from a course.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>urls<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>urls<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>cmid<span class="o">}</span>
 </span></code></pre></div>
 <p><strong>Arguments</strong>:</p>
 <ul>
@@ -3864,7 +4720,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-site"><code>python-moodle site</code><a class="headerlink" href="#python-moodle-site" title="Permanent link">&para;</a></h2>
 <p>Get site information.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>site<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>site<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3877,7 +4733,7 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-site-info"><code>python-moodle site info</code><a class="headerlink" href="#python-moodle-site-info" title="Permanent link">&para;</a></h3>
 <p>Get site info.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>site<span class="w"> </span>info<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>site<span class="w"> </span>info<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3887,7 +4743,7 @@ This operation uses a session key (sesskey).</p>
 <h2 id="python-moodle-doctor"><code>python-moodle doctor</code><a class="headerlink" href="#python-moodle-doctor" title="Permanent link">&para;</a></h2>
 <p>Diagnose connectivity, credentials, and session health.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>doctor<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+<div class="language-console highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>doctor<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
@@ -3900,11 +4756,234 @@ This operation uses a session key (sesskey).</p>
 <h3 id="python-moodle-doctor-run"><code>python-moodle doctor run</code><a class="headerlink" href="#python-moodle-doctor-run" title="Permanent link">&para;</a></h3>
 <p>Run all diagnostic checks for the selected --env and report status.</p>
 <p><strong>Usage</strong>:</p>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>doctor<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>doctor<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Options</strong>:</p>
 <ul>
 <li><code>-o, --output &lt;table|json|yaml|csv&gt;</code>: Output format.  [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h2 id="python-moodle-enrolments"><code>python-moodle enrolments</code><a class="headerlink" href="#python-moodle-enrolments" title="Permanent link">&para;</a></h2>
+<p>Manage manual course enrolments via REST.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>enrolments<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<p><strong>Commands</strong>:</p>
+<ul>
+<li><code>enrol</code>: Assign a role and replace manual enrolment...</li>
+<li><code>unenrol</code>: Remove a user&#x27;s manual enrolment from one...</li>
+</ul>
+<h3 id="python-moodle-enrolments-enrol"><code>python-moodle enrolments enrol</code><a class="headerlink" href="#python-moodle-enrolments-enrol" title="Permanent link">&para;</a></h3>
+<p>Assign a role and replace manual enrolment dates and status.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>enrolments<span class="w"> </span>enrol<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--course-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--user-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--role-id &lt;int range&gt;</code>: Assignable role ID on this site.  [x&gt;=1; required]</li>
+<li><code>--suspend</code>: Create or update a suspended enrolment.</li>
+<li><code>--time-start &lt;int range&gt;</code>: Unix timestamp. Zero clears the start date.  [default: 0; x&gt;=0]</li>
+<li><code>--time-end &lt;int range&gt;</code>: Unix timestamp. Zero clears the end date.  [default: 0; x&gt;=0]</li>
+<li><code>--dry-run</code></li>
+<li><code>--force</code>: Skip confirmation.</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h3 id="python-moodle-enrolments-unenrol"><code>python-moodle enrolments unenrol</code><a class="headerlink" href="#python-moodle-enrolments-unenrol" title="Permanent link">&para;</a></h3>
+<p>Remove a user&#x27;s manual enrolment from one course.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>enrolments<span class="w"> </span>unenrol<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--course-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--user-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--dry-run</code></li>
+<li><code>--force</code>: Skip confirmation.</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h2 id="python-moodle-groups"><code>python-moodle groups</code><a class="headerlink" href="#python-moodle-groups" title="Permanent link">&para;</a></h2>
+<p>Manage course groups and membership via REST.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>groups<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<p><strong>Commands</strong>:</p>
+<ul>
+<li><code>list</code>: List course groups, ordered by Moodle...</li>
+<li><code>create</code>: Create a group with a unique name within...</li>
+<li><code>add-member</code>: Add an enrolled user to the group.</li>
+<li><code>remove-member</code>: Remove a group member while keeping the...</li>
+</ul>
+<h3 id="python-moodle-groups-list"><code>python-moodle groups list</code><a class="headerlink" href="#python-moodle-groups-list" title="Permanent link">&para;</a></h3>
+<p>List course groups, ordered by Moodle group ID.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>groups<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--course-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--fields &lt;str&gt;</code>: Comma-separated output fields.</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h3 id="python-moodle-groups-create"><code>python-moodle groups create</code><a class="headerlink" href="#python-moodle-groups-create" title="Permanent link">&para;</a></h3>
+<p>Create a group with a unique name within the course.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>groups<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--course-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--name &lt;str&gt;</code>: [required]</li>
+<li><code>--dry-run</code></li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h3 id="python-moodle-groups-add-member"><code>python-moodle groups add-member</code><a class="headerlink" href="#python-moodle-groups-add-member" title="Permanent link">&para;</a></h3>
+<p>Add an enrolled user to the group.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>groups<span class="w"> </span>add-member<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--group-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--user-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--dry-run</code></li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h3 id="python-moodle-groups-remove-member"><code>python-moodle groups remove-member</code><a class="headerlink" href="#python-moodle-groups-remove-member" title="Permanent link">&para;</a></h3>
+<p>Remove a group member while keeping the course enrolment.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>groups<span class="w"> </span>remove-member<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--group-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--user-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--dry-run</code></li>
+<li><code>--force</code>: Skip confirmation.</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h2 id="python-moodle-cohorts"><code>python-moodle cohorts</code><a class="headerlink" href="#python-moodle-cohorts" title="Permanent link">&para;</a></h2>
+<p>Manage cohorts and membership via REST.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>cohorts<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<p><strong>Commands</strong>:</p>
+<ul>
+<li><code>list</code>: List site and category cohorts, ordered by...</li>
+<li><code>create</code>: Create a cohort at the system or course...</li>
+<li><code>add-member</code>: Add a user to a cohort, including any...</li>
+<li><code>remove-member</code>: Remove a cohort member, potentially...</li>
+</ul>
+<h3 id="python-moodle-cohorts-list"><code>python-moodle cohorts list</code><a class="headerlink" href="#python-moodle-cohorts-list" title="Permanent link">&para;</a></h3>
+<p>List site and category cohorts, ordered by Moodle ID.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>cohorts<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--fields &lt;str&gt;</code>: Comma-separated output fields.</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h3 id="python-moodle-cohorts-create"><code>python-moodle cohorts create</code><a class="headerlink" href="#python-moodle-cohorts-create" title="Permanent link">&para;</a></h3>
+<p>Create a cohort at the system or course category level.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>cohorts<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--name &lt;str&gt;</code>: [required]</li>
+<li><code>--idnumber &lt;str&gt;</code>: Unique cohort ID number.  [required]</li>
+<li><code>--category-id &lt;int range&gt;</code>: Omit for a system cohort.  [x&gt;=1]</li>
+<li><code>--dry-run</code></li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h3 id="python-moodle-cohorts-add-member"><code>python-moodle cohorts add-member</code><a class="headerlink" href="#python-moodle-cohorts-add-member" title="Permanent link">&para;</a></h3>
+<p>Add a user to a cohort, including any synchronised courses.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>cohorts<span class="w"> </span>add-member<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--cohort-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--user-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--dry-run</code></li>
+<li><code>--force</code>: Skip confirmation.</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h3 id="python-moodle-cohorts-remove-member"><code>python-moodle cohorts remove-member</code><a class="headerlink" href="#python-moodle-cohorts-remove-member" title="Permanent link">&para;</a></h3>
+<p>Remove a cohort member, potentially revoking synchronised course access.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>cohorts<span class="w"> </span>remove-member<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--cohort-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--user-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--dry-run</code></li>
+<li><code>--force</code>: Skip confirmation.</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h2 id="python-moodle-reports"><code>python-moodle reports</code><a class="headerlink" href="#python-moodle-reports" title="Permanent link">&para;</a></h2>
+<p>Read grades and activity completion via REST.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>reports<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<p><strong>Commands</strong>:</p>
+<ul>
+<li><code>grades</code>: List a user&#x27;s grade items in one course.</li>
+<li><code>completion</code>: List a user&#x27;s activity completion states...</li>
+</ul>
+<h3 id="python-moodle-reports-grades"><code>python-moodle reports grades</code><a class="headerlink" href="#python-moodle-reports-grades" title="Permanent link">&para;</a></h3>
+<p>List a user&#x27;s grade items in one course.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>reports<span class="w"> </span>grades<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--course-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--user-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--fields &lt;str&gt;</code>: Comma-separated output fields.</li>
+<li><code>--help</code>: Show this message and exit.</li>
+</ul>
+<h3 id="python-moodle-reports-completion"><code>python-moodle reports completion</code><a class="headerlink" href="#python-moodle-reports-completion" title="Permanent link">&para;</a></h3>
+<p>List a user&#x27;s activity completion states in one course.</p>
+<p><strong>Usage</strong>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="gp">$ </span>python-moodle<span class="w"> </span>reports<span class="w"> </span>completion<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Options</strong>:</p>
+<ul>
+<li><code>--course-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--user-id &lt;int range&gt;</code>: [x&gt;=1; required]</li>
+<li><code>--output &lt;table|json|yaml|csv&gt;</code>: [default: table]</li>
+<li><code>--fields &lt;str&gt;</code>: Comma-separated output fields.</li>
 <li><code>--help</code>: Show this message and exit.</li>
 </ul>
 
@@ -3992,7 +5071,7 @@ This operation uses a session key (sesskey).</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","search.share","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
     

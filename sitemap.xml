@@ -16,6 +16,9 @@
         <loc>https://erseco.github.io/python-moodle/api/client/</loc>
       </url>
       <url>
+        <loc>https://erseco.github.io/python-moodle/api/cohorts/</loc>
+      </url>
+      <url>
         <loc>https://erseco.github.io/python-moodle/api/course/</loc>
       </url>
       <url>
@@ -25,10 +28,16 @@
         <loc>https://erseco.github.io/python-moodle/api/draftfile/</loc>
       </url>
       <url>
+        <loc>https://erseco.github.io/python-moodle/api/enrolments/</loc>
+      </url>
+      <url>
         <loc>https://erseco.github.io/python-moodle/api/ensure/</loc>
       </url>
       <url>
         <loc>https://erseco.github.io/python-moodle/api/folder/</loc>
+      </url>
+      <url>
+        <loc>https://erseco.github.io/python-moodle/api/groups/</loc>
       </url>
       <url>
         <loc>https://erseco.github.io/python-moodle/api/http/</loc>
@@ -44,6 +53,12 @@
       </url>
       <url>
         <loc>https://erseco.github.io/python-moodle/api/page/</loc>
+      </url>
+      <url>
+        <loc>https://erseco.github.io/python-moodle/api/provision/</loc>
+      </url>
+      <url>
+        <loc>https://erseco.github.io/python-moodle/api/reports/</loc>
       </url>
       <url>
         <loc>https://erseco.github.io/python-moodle/api/resource/</loc>
@@ -79,6 +94,9 @@
         <loc>https://erseco.github.io/python-moodle/development/</loc>
       </url>
       <url>
+        <loc>https://erseco.github.io/python-moodle/enrolments/</loc>
+      </url>
+      <url>
         <loc>https://erseco.github.io/python-moodle/examples/</loc>
       </url>
       <url>
@@ -94,7 +112,13 @@
         <loc>https://erseco.github.io/python-moodle/getting-started/quickstart/</loc>
       </url>
       <url>
+        <loc>https://erseco.github.io/python-moodle/provisioning/</loc>
+      </url>
+      <url>
         <loc>https://erseco.github.io/python-moodle/recipes/</loc>
+      </url>
+      <url>
+        <loc>https://erseco.github.io/python-moodle/reports/</loc>
       </url>
       <url>
         <loc>https://erseco.github.io/python-moodle/roadmap-plan/</loc>
