@@ -69,7 +69,9 @@ try {
     $ws->add_ws_authorised_user((object)[
         'externalserviceid' => $serviceid,
         'userid' => $admin->id,
-        'validuntil' => $expires,
+        // Enforce the lifetime on the token. The REST function lookup
+        // excludes service-user mappings with a future validuntil.
+        'validuntil' => null,
     ]);
     $token = \core_external\util::generate_token(
         EXTERNAL_TOKEN_PERMANENT, $ws->get_external_service_by_id($serviceid), $admin->id,

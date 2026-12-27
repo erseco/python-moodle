@@ -7,7 +7,7 @@ from py_moodle.course import (
     ensure_course,
     get_course_with_sections_and_modules,
 )
-from py_moodle.provision import provision
+from py_moodle.provision import export_outline, provision
 from py_moodle.session import MoodleSession
 from py_moodle.settings import load_settings
 
@@ -19,7 +19,7 @@ def test_provision_twice_reuses_course_section_and_folder(
     ms = MoodleSession(load_settings(request.config.moodle_target.name))
     with ms.session as session:
         args = session, ms.settings.url, ms.sesskey
-        course = create_temporary_course(*args, prefix="TCPROV")
+        course = create_temporary_course(*args, prefix="TCPROV", numsections=0)
         try:
             # Exercise the single-course lookup separately from the manifest index.
             single = ensure_course(
@@ -40,7 +40,14 @@ def test_provision_twice_reuses_course_section_and_folder(
                     "sections": [
                         {
                             "name": "Course materials",
-                            "modules": [{"type": "folder", "name": "Handouts"}],
+                            "modules": [
+                                {"type": "folder", "name": "Handouts"},
+                                {
+                                    "type": "label",
+                                    "name": "Welcome",
+                                    "html": "<p>Open the guide.</p>",
+                                },
+                            ],
                         }
                     ],
                 }
@@ -58,15 +65,20 @@ def test_provision_twice_reuses_course_section_and_folder(
                 )
                 (folder,) = (m for m in section["modules"] if m["modname"] == "folder")
                 assert folder["name"] == "Handouts"
-                return section["id"], folder["id"]
+                (label,) = (m for m in section["modules"] if m["modname"] == "label")
+                assert label["name"] == "Welcome"
+                return section["id"], folder["id"], label["id"]
 
             plan = provision(ms, path)
-            assert [row["action"] for row in plan] == ["reuse", "create", "create"]
+            assert [row["action"] for row in plan] == ["reuse"] + ["create"] * 3
             first = provision(ms, path, apply=True)
-            assert [row["action"] for row in first] == ["reused", "created", "created"]
+            assert [row["action"] for row in first] == ["reused"] + ["created"] * 3
             ids = read_ids()
             second = provision(ms, path, apply=True)
-            assert [row["action"] for row in second] == ["reused"] * 3
+            assert [row["action"] for row in second] == ["reused"] * 4
             assert read_ids() == ids
+            outline = export_outline(ms, course["id"])["course"]
+            assert outline["shortname"] == course["shortname"]
+            assert {"name": "Course materials"} in outline["sections"]
         finally:
             delete_course(*args, course["id"], force=True)

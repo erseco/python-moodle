@@ -2,7 +2,7 @@
 """
 File uploading module for Moodle CLI using the webservice endpoint.
 
-This method requires a webservice token with 'core_files_upload' capability.
+This method requires a webservice token whose service allows file uploads.
 """
 
 import mimetypes
@@ -10,7 +10,6 @@ import os
 from contextlib import closing
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional
-from urllib.parse import urlencode
 
 import requests
 from requests_toolbelt.multipart.encoder import MultipartEncoder
@@ -96,7 +95,9 @@ def post_multipart(
             )
         return response.json()
     except MoodleHttpError as exc:
-        raise MoodleUploadError(f"Upload failed: {exc}") from exc
+        # Multipart fields can contain a token or sesskey echoed by a proxy.
+        detail = f"HTTP {exc.status_code}" if exc.status_code else type(exc).__name__
+        raise MoodleUploadError(f"Upload failed ({detail}).") from None
     except (OSError, ValueError) as exc:
         raise MoodleUploadError(f"Upload failed ({type(exc).__name__}).") from exc
 
@@ -130,19 +131,24 @@ def upload_file_webservice(
     if not path.is_file():
         raise MoodleUploadError(f"File not found at: {file_path}")
 
-    query = urlencode({"token": token, "filearea": "draft"})
     data = post_multipart(
         requests,
-        f"{base_url}/webservice/upload.php?{query}",
+        f"{base_url}/webservice/upload.php",
         path=path,
         file_field="file",
-        fields={},
+        fields={"token": token, "filearea": "draft"},
         timeout=timeout,
         progress_callback=progress_callback,
     )
-    if isinstance(data, dict) and "exception" in data:
-        message = str(data.get("message", "Unknown error"))
-        raise MoodleUploadError(f"Moodle API Error: {message}")
+    # webservice/upload.php uses Moodle's AJAX error renderer, which
+    # can return error/errorcode instead of the standard REST exception.
+    if isinstance(data, dict):
+        code = data.get("errorcode") or data.get("exception")
+        message = data.get("message") or data.get("error") or code or "Upload failed"
+        detail = f"{message} ({code})" if code else str(message)
+        if token:
+            detail = detail.replace(token, "[redacted]")
+        raise MoodleUploadError(f"Moodle API Error: {detail[:300]}")
 
     if not isinstance(data, list) or not data:
         raise MoodleUploadError("Unexpected upload response format.")

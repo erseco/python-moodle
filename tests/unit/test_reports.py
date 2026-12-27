@@ -61,7 +61,9 @@ def test_single_report_request(report, payload, function):
     session = _session(payload)
     rows = report(session, URL, "token", 7, 9)
     session.post.assert_called_once()
-    assert session.post.call_args.kwargs["params"] == {
+    assert "params" not in session.post.call_args.kwargs
+    assert not session.post.call_args.kwargs["allow_redirects"]
+    assert session.post.call_args.kwargs["data"] == {
         "moodlewsrestformat": "json",
         "wsfunction": function,
         "wstoken": "token",

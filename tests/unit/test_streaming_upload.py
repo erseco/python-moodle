@@ -53,9 +53,9 @@ def test_upload_streams_file_bytes_and_preserves_fields(tmp_path, monkeypatch, a
             assert fields["ctx_id"].get_content() == "12"
             response._content = b'{"id": 18, "filename": "course.zip"}'
         else:
-            assert request.url.endswith(
-                "webservice/upload.php?token=ws-key&filearea=draft"
-            )
+            assert request.url.endswith("webservice/upload.php")
+            assert fields["token"].get_content() == "ws-key"
+            assert fields["filearea"].get_content() == "draft"
             response._content = b'[{"itemid": 18}]'
         return response
 
@@ -159,3 +159,26 @@ def test_cli_selects_one_scorm_transport(tmp_path, monkeypatch, token, fail):
             "section_id": 23,
             "name": "Demo",
         }
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        {
+            "error": "Invalid token ws-secret",
+            "errorcode": "invalidtoken",
+            "stacktrace": "private",
+        },
+        {"exception": "moodle_exception", "message": "Invalid token ws-secret"},
+    ],
+)
+def test_moodle_upload_error_preserves_reason_without_token(
+    tmp_path, monkeypatch, response
+):
+    package = tmp_path / "doc.txt"
+    package.write_text("test")
+    monkeypatch.setattr("py_moodle.upload.post_multipart", Mock(return_value=response))
+    with pytest.raises(MoodleUploadError, match="Invalid token") as result:
+        upload_file_webservice("https://moodle.invalid", "ws-secret", str(package))
+    assert "ws-secret" not in str(result.value)
+    assert "private" not in str(result.value)

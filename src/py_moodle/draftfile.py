@@ -198,8 +198,11 @@ def upload_file_to_draft_area(
 
         # Check for Moodle's internal error format
         if isinstance(data, dict) and "error" in data and data["error"]:
+            error = str(data["error"])
+            if sesskey:
+                error = error.replace(sesskey, "[redacted]")
             raise MoodleDraftFileError(
-                f"Moodle returned an error on file upload: {data['error']}"
+                f"Moodle returned an error on file upload: {error[:300]}"
             )
 
         # Case 1: File already existed and was renamed by Moodle
@@ -221,7 +224,7 @@ def upload_file_to_draft_area(
 
         # If we reach here, the response format is unexpected.
         raise MoodleDraftFileError(
-            f"Unexpected response format from Moodle upload endpoint: {data!r}"
+            "Unexpected response format from Moodle upload endpoint."
         )
 
     except (MoodleUploadError, ValueError, TypeError) as exc:

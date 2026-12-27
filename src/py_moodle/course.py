@@ -903,14 +903,22 @@ def get_course(
         result = request_ajax(session, url, data)
         course_state = json.loads(result[0]["data"])
         sections = course_state.get("section", [])
-        modules_by_id = {str(m["id"]): m for m in course_state.get("cm", [])}
-
+        # Unlike REST, Moodle's format state may expose database IDs as
+        # decimal strings. Use the same ID types on both transports.
+        modules_by_id = {}
+        for module in course_state.get("cm", []):
+            module["id"] = int(module["id"])
+            modules_by_id[module["id"]] = module
         for section in sections:
-            module_ids = section.get("cmlist", [])
+            section["id"] = int(section["id"])
+            for field in ("number", "section"):
+                if field in section:
+                    section[field] = int(section[field])
+            module_ids = [int(mid) for mid in section.get("cmlist", [])]
             section["modules"] = [
-                modules_by_id[str(mod_id)]
+                modules_by_id[mod_id]
                 for mod_id in module_ids
-                if str(mod_id) in modules_by_id
+                if mod_id in modules_by_id
             ]
             if "cmlist" in section:
                 del section["cmlist"]

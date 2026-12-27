@@ -245,3 +245,29 @@ def test_context_lookup_reads_once_with_timeout(session, text):
     assert course.get_course_context_id(session, BASE, 7) == 101
     session.get.assert_called_once()
     assert session.get.call_args.kwargs["timeout"] == DEFAULT_SCRAPE_TIMEOUT
+
+
+def test_ajax_ids_match_rest_ids(monkeypatch, session):
+    """Looking up a module by the integer ID returned from modedit must work."""
+    import json
+
+    state = {
+        "section": [{"id": "23", "section": "1", "cmlist": [81]}],
+        "cm": [
+            {
+                "id": "81",
+                "name": "Exercise",
+                "module": "scorm",
+                "modname": "SCORM package",
+            }
+        ],
+    }
+    monkeypatch.setattr(
+        course, "request_ajax", Mock(return_value=[{"data": json.dumps(state)}])
+    )
+    data = course.get_course_with_sections_and_modules(
+        session, BASE, "key", 7, include_details=False
+    )
+    section = data["sections"][0]
+    assert section["id"] == 23 and section["section"] == 1
+    assert section["modules"] == [{"id": 81, "name": "Exercise", "modname": "scorm"}]

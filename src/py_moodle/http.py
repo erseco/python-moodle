@@ -464,8 +464,15 @@ def request_webservice(
         url,
         timeout=effective_timeout,
         retryable=(method == "get"),
-        params=request_params,
+        # Keep tokens and learner data out of POST URLs and access logs.
+        **(
+            {"params": request_params}
+            if method == "get"
+            else {"data": request_params, "allow_redirects": False}
+        ),
     )
+    if 300 <= response.status_code < 400:
+        raise MoodleHttpError("Webservice redirected. Check the Moodle URL.")
     _raise_for_status(response, url=url, params=request_params)
     return _parse_json(response, url=url, params=request_params)
 
