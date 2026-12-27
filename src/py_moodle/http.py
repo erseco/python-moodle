@@ -597,6 +597,7 @@ def request_ajax(
         url,
         timeout=effective_timeout,
         retryable=False,
+        allow_redirects=False,
         json=payload,
         headers=effective_headers,
     )

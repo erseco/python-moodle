@@ -221,3 +221,42 @@ def test_bad_role_id_never_reaches_moodle(role_id):
     with pytest.raises(MoodleEnrolmentError):
         enrol_user(session, BASE, "token", 42, 3, role_id)
     session.post.assert_not_called()
+
+
+def test_default_enrolment_is_active_and_unrestricted(ms):
+    """The Python defaults must preserve the meaning of an open-ended enrolment."""
+    enrol_user(ms.session, BASE, ms.token, 1, 1, 1)
+    ms.session.post.assert_called_once()
+    data = ms.session.post.call_args.kwargs["data"]
+    for field in ("suspend", "timestart", "timeend"):
+        assert data[f"enrolments[0][{field}]"] == 0
+
+
+@pytest.mark.parametrize(
+    "options, reason",
+    [
+        ({"suspend": 1}, "suspend flag"),
+        ({"time_start": -1}, "start or end time"),
+        ({"time_end": True}, "start or end time"),
+        ({"time_start": 5, "time_end": 5}, "start or end time"),
+    ],
+)
+def test_invalid_enrolment_options_fail_before_writing(ms, options, reason):
+    with pytest.raises(MoodleEnrolmentError, match=reason):
+        enrol_user(ms.session, BASE, ms.token, 42, 3, 5, **options)
+    ms.session.post.assert_not_called()
+
+
+def test_enrolment_requires_a_token_and_a_confirmed_response(ms):
+    with pytest.raises(MoodleEnrolmentError, match="webservice token"):
+        enrol_user(ms.session, BASE, "", 42, 3, 5)
+    ms.session.post.assert_not_called()
+    ms.session.post.return_value.json.side_effect = [
+        {"exception": "moodle_exception", "message": "Access denied"},
+        {"warnings": [{"message": "Unknown role"}]},
+    ]
+    with pytest.raises(MoodleEnrolmentError, match="enrol_manual_enrol_users failed"):
+        enrol_user(ms.session, BASE, ms.token, 42, 3, 5)
+    with pytest.raises(MoodleEnrolmentError, match="Unexpected response"):
+        enrol_user(ms.session, BASE, ms.token, 42, 3, 5)
+    assert ms.session.post.call_count == 2

@@ -61,6 +61,7 @@ def test_single_report_request(report, payload, function):
     session = _session(payload)
     rows = report(session, URL, "token", 7, 9)
     session.post.assert_called_once()
+    assert session.post.call_args.args[0] == f"{URL}/webservice/rest/server.php"
     assert "params" not in session.post.call_args.kwargs
     assert not session.post.call_args.kwargs["allow_redirects"]
     assert session.post.call_args.kwargs["data"] == {
@@ -144,3 +145,47 @@ def test_cli_report_projection(monkeypatch, command, payload, output, fields, ex
     assert (
         json.loads(result.output) if output == "json" else result.output
     ) == expected
+
+
+def test_grade_export_preserves_item_fields_and_scope():
+    """Keep numeric grades and the formatted value, excluding written feedback."""
+    item = {
+        "id": 8,
+        "itemname": "Lab",
+        "itemtype": "mod",
+        "cmid": 71,
+        "grademin": 0,
+        "grademax": 100,
+        "graderaw": 85.5,
+        "gradeformatted": "85.50",
+    }
+    user = {"courseid": 1, "userid": 1, "gradeitems": [dict(item, feedback="Private")]}
+    session = _session({"usergrades": [user]})
+    assert get_grades(session, URL, "token", 1, 1) == [dict(item, courseid=1, userid=1)]
+    assert get_grades(_session({"usergrades": []}), URL, "token", 1, 1) == []
+
+
+@pytest.mark.parametrize(
+    "state,status",
+    [(0, "incomplete"), (1, "complete"), (2, "passed"), (3, "failed"), (7, "unknown")],
+)
+def test_completion_export_preserves_raw_state_and_scope(state, status):
+    item = dict(cmid=9, modname="quiz", state=state, tracking=2, timecompleted=123)
+    session = _session({"statuses": [item]})
+    assert get_completion(session, URL, "token", 1, 1) == [
+        dict(item, courseid=1, userid=1, status=status)
+    ]
+
+
+@pytest.mark.parametrize(
+    "items, reason", [(None, "list of grade items"), ([{}], "Invalid grade item")]
+)
+def test_malformed_grade_items_fail_explicitly(items, reason):
+    user = {"courseid": 7, "userid": 9, "gradeitems": items}
+    with pytest.raises(MoodleReportError, match=reason):
+        get_grades(_session({"usergrades": [user]}), URL, "token", 7, 9)
+
+
+def test_incomplete_activity_rows_fail_explicitly():
+    with pytest.raises(MoodleReportError, match="Invalid activity completion"):
+        get_completion(_session({"statuses": [{"state": 1}]}), URL, "token", 7, 9)

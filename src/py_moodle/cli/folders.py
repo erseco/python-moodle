@@ -9,6 +9,7 @@ from rich.table import Table
 
 from py_moodle.cli.feedback import error, status, success, upload_progress, warning
 from py_moodle.cli.output import get_console
+from py_moodle.course import MoodleCourseError, get_course_context_id
 from py_moodle.draftfile import MoodleDraftFileError, upload_file_to_draft_area
 from py_moodle.folder import (
     MoodleFolderError,
@@ -16,7 +17,6 @@ from py_moodle.folder import (
     add_folder,
     delete_file_from_folder,
     delete_folder,
-    get_course_context_id,
     list_folder_content,
     rename_file_in_folder,
 )
@@ -43,8 +43,13 @@ def add_a_folder(
         "--intro",
         help="Introduction or description for the folder (HTML supported).",
     ),
-    files: List[typer.FileText] = typer.Option(
-        None, "--file", help="Path to a file to include. Can be used multiple times."
+    files: List[Path] = typer.Option(
+        None,
+        "--file",
+        exists=True,
+        dir_okay=False,
+        readable=True,
+        help="Path to a file to include. Can be used multiple times.",
     ),
 ):
     """Add a new folder to a course section, optionally with initial files."""
@@ -59,19 +64,19 @@ def add_a_folder(
                 )
 
             for file_item in files:
-                with upload_progress(ctx, file_item.name) as progress_callback:
+                with upload_progress(ctx, str(file_item)) as progress_callback:
                     upload_file_to_draft_area(
                         ms.session,
                         ms.settings.url,
                         ms.sesskey,
                         course_id,
                         context_id,
-                        file_item.name,
+                        str(file_item),
                         itemid=files_itemid,
                         progress_callback=progress_callback,
                     )
             success(ctx, f"Uploaded {len(files)} file(s) to the folder draft area.")
-        except (MoodleDraftFileError, MoodleFolderError) as e:
+        except (MoodleCourseError, MoodleDraftFileError, MoodleFolderError) as e:
             error(ctx, f"Error during file upload: {e}")
             raise typer.Exit(1)
 
@@ -157,8 +162,13 @@ def add_file(
     cmid: int = typer.Option(
         ..., "--cmid", help="ID of the folder to add the file to."
     ),
-    file_path: typer.FileText = typer.Option(
-        ..., "--file", help="Path of the local file to upload."
+    file_path: Path = typer.Option(
+        ...,
+        "--file",
+        exists=True,
+        dir_okay=False,
+        readable=True,
+        help="Path of the local file to upload.",
     ),
     subfolder: str = typer.Option(
         "/",
@@ -169,19 +179,19 @@ def add_file(
     """Add a file to an existing folder."""
     ms = MoodleSession.get(ctx.obj["env"])
     try:
-        with upload_progress(ctx, file_path.name) as progress_callback:
+        with upload_progress(ctx, str(file_path)) as progress_callback:
             uploaded, final_filename = add_file_to_folder(
                 ms.session,
                 ms.settings.url,
                 ms.sesskey,
                 cmid,
-                file_path.name,
+                str(file_path),
                 subfolder=subfolder,
                 progress_callback=progress_callback,
             )
 
         if uploaded:
-            original_filename = Path(file_path.name).name
+            original_filename = file_path.name
             if final_filename != original_filename:
                 warning(
                     ctx,

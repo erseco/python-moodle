@@ -182,3 +182,42 @@ def test_moodle_upload_error_preserves_reason_without_token(
         upload_file_webservice("https://moodle.invalid", "ws-secret", str(package))
     assert "ws-secret" not in str(result.value)
     assert "private" not in str(result.value)
+
+
+def test_cli_binary_paths_are_not_opened_as_text(tmp_path, monkeypatch):
+    """Preserve parent directories and share one draft across initial files."""
+    paths = [tmp_path / "lab 1.pdf", tmp_path / "lab 2.zip"]
+    for path in paths:
+        path.write_bytes(b"\xff\x00\xfe")
+    ms = Mock(sesskey="session-key")
+    ms.settings.url = "https://moodle.invalid"
+    monkeypatch.setattr("py_moodle.session.MoodleSession.get", lambda env: ms)
+    context = Mock(return_value=44)
+    upload = Mock()
+    folder = Mock(return_value=13)
+    add = Mock(return_value=(True, paths[0].name))
+    resource = Mock(return_value=14)
+    for name, operation in [
+        ("folders.get_course_context_id", context),
+        ("folders.upload_file_to_draft_area", upload),
+        ("folders.add_folder", folder),
+        ("folders.add_file_to_folder", add),
+        ("resources.add_resource", resource),
+    ]:
+        monkeypatch.setattr(f"py_moodle.cli.{name}", operation)
+    options = ["--course-id", "8", "--section-id", "23", "--name", "Demo"]
+    args = ["--file", str(paths[0])]
+    for command in [
+        ["folders", "add", *options, *args, "--file", str(paths[1])],
+        ["folders", "add-file", "--cmid", "13", *args],
+        ["resources", "add", *options, *args],
+    ]:
+        result = CliRunner().invoke(app, command)
+        assert result.exit_code == 0, result.output
+    context.assert_called_once_with(ms.session, ms.settings.url, 8)
+    for call, path in zip(upload.call_args_list, paths):
+        assert call.args == (ms.session, ms.settings.url, ms.sesskey, 8, 44, str(path))
+        assert call.kwargs["itemid"] == folder.call_args.kwargs["files_itemid"]
+    assert upload.call_count == len(paths)
+    assert add.call_args.args[4] == str(paths[0])
+    assert resource.call_args.kwargs["file_path"] == str(paths[0])

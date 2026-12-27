@@ -6,6 +6,7 @@ if (PHP_SAPI !== 'cli' || getenv('PY_MOODLE_DISPOSABLE') !== '1') {
 define('CLI_SCRIPT', true);
 require '/var/www/html/config.php';
 require_once $CFG->dirroot . '/webservice/lib.php';
+require_once $CFG->libdir . '/enrollib.php';
 
 if ($CFG->wwwroot !== 'http://localhost' || $CFG->dbhost !== 'postgres') {
     throw new RuntimeException('This fixture requires the local Compose test site.');
@@ -20,6 +21,7 @@ if (getenv('PY_MOODLE_CLEANUP') === '1') {
         if ($service && $service->shortname === 'python_moodle_ci_' . $data['suffix']) {
             // Moodle removes the associated authorisation and token too.
             $ws->delete_service($service->id);
+            set_config('sendcoursewelcomemessage', $data['welcome'], 'enrol_manual');
         }
         unlink($path);
     }
@@ -39,6 +41,8 @@ if (!$file) {
 }
 
 $serviceid = null;
+$welcome = get_config('enrol_manual', 'sendcoursewelcomemessage');
+$welcome = $welcome === false ? null : $welcome;
 try {
     $serviceid = $ws->add_external_service((object)[
         'name' => 'python-moodle CI ' . $suffix,
@@ -77,7 +81,11 @@ try {
         EXTERNAL_TOKEN_PERMANENT, $ws->get_external_service_by_id($serviceid), $admin->id,
         context_system::instance(), $expires
     );
+    // New courses copy this setting into the manual enrolment instance. The
+    // disposable site has no mail transport and must never notify test users.
+    set_config('sendcoursewelcomemessage', ENROL_DO_NOT_SEND_EMAIL, 'enrol_manual');
     $data = json_encode([
+        'welcome' => $welcome,
         'token' => $token,
         'studentid' => (int)$studentid,
         'roleid' => (int)$roleid,
@@ -88,6 +96,7 @@ try {
         throw new RuntimeException('Failed to write the CI service file.');
     }
 } catch (Throwable $e) {
+    set_config('sendcoursewelcomemessage', $welcome, 'enrol_manual');
     if ($serviceid !== null) {
         $ws->delete_service($serviceid);
     }

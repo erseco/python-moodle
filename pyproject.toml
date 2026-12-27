@@ -84,13 +84,24 @@ version_scheme = "release-branch-semver"
 line-length = 88
 exclude = '''
 /(
-    env
+    env|build
 )/
 '''
 
 [tool.isort]
 profile = "black"
-skip = ["env"]
+skip = ["env", "build"]
 
 [tool.flake8]
 ignore = ["E501", "W503"]
+
+[tool.mutmut]
+mutants_dir = "build/mutants"
+source_paths = ["src/py_moodle"]
+only_mutate = ["src/py_moodle/enrolments.py", "src/py_moodle/reports.py"]
+also_copy = ["pytest.ini"]
+pytest_add_cli_args_test_selection = [
+    "tests/unit/test_membership.py",
+    "tests/unit/test_reports.py",
+    "tests/unit/test_provision_manifest.py",
+]

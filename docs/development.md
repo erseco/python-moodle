@@ -244,6 +244,22 @@ Run `python benchmarks/upload.py --size-mib 100 --repeat 5` on Linux to
 measure local encoding and memory. Record the OS, interpreter and dependency
 versions with the results. Use a separate real-site test for network timings.
 
+### Check for gaps in enrolment and reporting tests
+
+For an optional local check, use a Python 3.12 development environment.
+The mutation test changes individual expressions in a copy under
+`build/mutants` and checks whether the selected offline tests catch them.
+
+```bash
+python -m pip install "mutmut==3.10.0"
+mutmut run --max-children 3
+mutmut results
+```
+
+The configuration targets `enrolments.py` and `reports.py` only. Inspect
+surviving changes with `mutmut show <mutant-name>`. Prioritise changes to
+the scope of a report, returned fields, enrolment status and date handling.
+
 ### Writing Tests
 
 - Tests go in the `tests/` directory

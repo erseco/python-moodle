@@ -22,7 +22,14 @@ from py_moodle.course import (
     _redirect_id,
     get_course_with_sections_and_modules,
 )
-from py_moodle.http import MoodleHttpError, request_form_post, request_html_get
+from py_moodle.http import (
+    MoodleHttpError,
+    MoodleWebserviceError,
+    request_ajax,
+    request_form_post,
+    request_html_get,
+    request_webservice,
+)
 
 # --- Cache for module IDs ---
 # The key will be (base_url, course_id), the value will be a dict {name: id}
@@ -353,7 +360,9 @@ def delete_module(
     It automatically discovers the course_id from the cmid.
     """
     try:
-        module_info = get_module_info(session, base_url, sesskey, cmid)
+        module_info = get_module_info(
+            session, base_url, sesskey, cmid, include_intro=False
+        )
         # The course ID is located inside the 'cm' dictionary
         course_id = module_info.get("cm", {}).get("course")
         if not course_id:
@@ -374,26 +383,20 @@ def delete_module(
             },
         }
     ]
-    headers = {"Content-Type": "application/json"}
-    resp = session.post(
-        url, headers=headers, data=json.dumps(payload), timeout=DEFAULT_REQUEST_TIMEOUT
-    )
-
-    if resp.status_code != 200:
-        raise MoodleModuleError(
-            f"Failed to delete module (cmid={cmid}). Status: {resp.status_code}"
-        )
-
-    result = resp.json()
-    if result and isinstance(result, list) and result[0].get("error") is False:
+    try:
+        result = request_ajax(session, url, payload)
+    except MoodleHttpError as exc:
+        raise MoodleModuleError(f"Failed to delete module {cmid}: {exc}") from exc
+    if (
+        isinstance(result, list)
+        and result
+        and isinstance(result[0], dict)
+        and result[0].get("error") is False
+    ):
         return True
-
-    # Provide a cleaner error message if the AJAX call itself fails
-    error_details = result[0].get("exception", {}).get("message", "Unknown AJAX error")
-    raise MoodleModuleError(f"Error deleting module: {error_details}")
+    raise MoodleModuleError(f"Could not confirm deletion of module {cmid}.")
 
 
-# """
 # Webservice functions that return full records including “intro”
 _EXTRA_INTRO_FUNCS = {
     "label": "mod_label_get_labels_by_courses",
@@ -411,79 +414,80 @@ def get_module_info(
     base_url: str,
     sesskey: str,
     cmid: int,
+    *,
+    include_intro: bool = True,
 ) -> Dict[str, Any]:
-    """
-    Return raw info for a single module.
+    """Read module metadata via REST or the authenticated Moodle edit form.
 
-    Preference order:
-    1. WebService REST call with token (core_course_get_course_module)
-    2. Legacy AJAX call (fallback)
-
-    Raises MoodleModuleError if both methods fail.
+    The web session needs editing permission. Only expose selected module
+    fields from the form, which also contains credentials and draft IDs.
+    Callers that only need the course ID can skip the extra description read.
     """
     token = getattr(session, "webservice_token", None)
-    # ---------- 1. Try WebService with token ---------- #
     if token:
-        rest_url = f"{base_url}/webservice/rest/server.php"
-        params = {
-            "wstoken": token,
-            "wsfunction": "core_course_get_course_module",
-            "moodlewsrestformat": "json",
-            "cmid": cmid,
-        }
-        r = session.get(rest_url, params=params, timeout=DEFAULT_REQUEST_TIMEOUT)
-        if r.status_code == 200:
-            data = r.json()
-            # If the response contains an errorcode field, Moodle returned an error
-            if isinstance(data, dict) and data.get("exception"):
-                errorcode = data.get("errorcode")
-                message = data.get("message", "")
-                if (
-                    errorcode == "invalidrecordunknown"
-                    or "invalid value for cmid" in message.lower()
-                ):
-                    raise MoodleModuleError(f"Module with ID {cmid} not found.")
-                else:
-                    raise MoodleModuleError(
-                        f"Moodle API error: {errorcode} - {message}"
-                    )
-
-            # Enrich with intro/description when possible
-            _maybe_add_intro(session, base_url, token, data)
-
+        try:
+            data = request_webservice(
+                session,
+                base_url,
+                "core_course_get_course_module",
+                {"cmid": cmid},
+                token=token,
+            )
+        except MoodleWebserviceError as exc:
+            if (
+                exc.errorcode == "invalidrecordunknown"
+                or "invalid value for cmid" in str(exc).lower()
+            ):
+                raise MoodleModuleError(f"Module with ID {cmid} not found.") from exc
+            if exc.errorcode not in (
+                "accessexception",
+                "invalidtoken",
+                "servicenotavailable",
+            ):
+                raise MoodleModuleError(str(exc)) from exc
+        except MoodleHttpError as exc:
+            raise MoodleModuleError(str(exc)) from exc
+        else:
+            cm = data.get("cm") if isinstance(data, dict) else None
+            if not isinstance(cm, dict) or str(cm.get("id")) != str(cmid):
+                raise MoodleModuleError(f"Could not verify module {cmid}.")
+            if include_intro:
+                _maybe_add_intro(session, base_url, token, data)
             return data
-        # If token call failed, fall back to AJAX below
 
-    # ---------- 2. Fallback to AJAX without token ---------- #
-    ajax_url = f"{base_url}/lib/ajax/service.php?sesskey={sesskey}"
-    payload = [
-        {
-            "index": 0,
-            "methodname": "core_course_get_course_module",
-            "args": {"cmid": cmid},
-        }
-    ]
-    r = session.post(
-        ajax_url,
-        headers={"Content-Type": "application/json"},
-        data=json.dumps(payload),
-        timeout=DEFAULT_REQUEST_TIMEOUT,
+    # Moodle does not expose core_course_get_course_module over session AJAX.
+    # An editor can still read the owning course directly from modedit.php.
+    if not sesskey:
+        raise MoodleModuleError("A Moodle editing session is required.")
+    form, _ = _load_modedit_form_data(
+        session,
+        f"{base_url}/course/modedit.php?update={cmid}",
+        f"reading module {cmid}",
     )
-    if r.status_code != 200:
+    try:
+        course = int(form["course"])
+        if (
+            course <= 0
+            or int(form["coursemodule"]) != cmid
+            or int(form["update"]) != cmid
+        ):
+            raise ValueError
+    except (KeyError, ValueError, TypeError) as exc:
         raise MoodleModuleError(
-            f"core_course_get_course_module failed ({r.status_code})"
-        )
-    result = r.json()[0]
-    if result.get("error"):
-        raise MoodleModuleError(result)
-    data = result["data"]
-
-    # Always try to enrich the module with its intro/description.  If no
-    # web-service token is available we still call the helper passing an
-    # empty string; for labels it will fall back to HTML scraping and for
-    # other modules it will simply exit without changes.
-    _maybe_add_intro(session, base_url, token or "", data)
-
+            f"Could not verify module {cmid} in its edit form."
+        ) from exc
+    cm = {
+        "id": cmid,
+        "course": course,
+        "modname": form.get("modulename"),
+        "name": form.get("name"),
+    }
+    for field in ("instance", "visible", "section", "module"):
+        if str(form.get(field)).isdecimal():
+            cm[field] = int(form[field])
+    data = {"cm": cm}
+    if include_intro and "introeditor[text]" in form:
+        data["intro"] = form["introeditor[text]"]
     return data
 
 
@@ -543,18 +547,12 @@ def _maybe_add_intro(
         return
 
     ws_func = _EXTRA_INTRO_FUNCS[modname]
-    rest_url = f"{base_url}/webservice/rest/server.php"
-    params = {
-        "wstoken": token,
-        "wsfunction": ws_func,
-        "moodlewsrestformat": "json",
-        "courseids[0]": course_id,
-    }
-    r = session.get(rest_url, params=params, timeout=DEFAULT_REQUEST_TIMEOUT)
-    if r.status_code != 200:
-        return
-    items = r.json()
-    if isinstance(items, dict) and items.get("exception"):
+    try:
+        items = request_webservice(
+            session, base_url, ws_func, {"courseids[0]": course_id}, token=token
+        )
+    except MoodleHttpError:
+        # The service can expose module metadata without the activity API.
         return
 
     # Normalise Moodle WS result to a list, covering:

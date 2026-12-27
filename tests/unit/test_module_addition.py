@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from unittest.mock import Mock
 from urllib.parse import parse_qs
 
 import pytest
@@ -11,6 +12,8 @@ from py_moodle.module import (
     MoodleModuleError,
     _extract_modedit_form_data,
     add_generic_module,
+    delete_module,
+    get_module_info,
 )
 
 
@@ -248,3 +251,46 @@ def test_ambiguous_or_missing_module_id_never_repeats_submission(monkeypatch, st
             module_id=3,
         )
     assert len(session.post_calls) == 1
+
+
+@pytest.mark.parametrize(
+    "module,update,course", [(18, 19, 3), (19, 18, 3), (19, 19, 0), (19, 19, "")]
+)
+def test_unverified_edit_form_cannot_trigger_deletion(module, update, course):
+    session = Mock(spec=["get", "post"], webservice_token=None)
+    session.get.return_value = _FakeResponse(
+        200,
+        f"""
+        <form id="mform1" action="/course/modedit.php">
+            <input name="update" value="{update}">
+            <input name="coursemodule" value="{module}">
+            <input name="course" value="{course}">
+        </form>
+    """,
+    )
+    with pytest.raises(MoodleModuleError, match="Could not verify module"):
+        delete_module(session, "https://moodle.invalid", "key", 19)
+    session.post.assert_not_called()
+
+
+def test_session_module_info_only_exposes_activity_fields():
+    session = Mock(spec=["get", "post"], webservice_token=None)
+    session.get.return_value = _FakeResponse(
+        200,
+        """
+        <form id="mform1" action="/course/modedit.php">
+            <input name="update" value="19">
+            <input name="coursemodule" value="19">
+            <input name="course" value="5">
+            <input name="modulename" value="scorm">
+            <input name="name" value="Lab">
+            <input name="sesskey" value="private">
+            <textarea name="introeditor[text]">Instructions</textarea>
+        </form>
+    """,
+    )
+    assert get_module_info(session, "https://moodle.invalid", "key", 19) == {
+        "cm": {"id": 19, "course": 5, "modname": "scorm", "name": "Lab"},
+        "intro": "Instructions",
+    }
+    session.post.assert_not_called()
