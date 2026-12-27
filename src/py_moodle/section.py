@@ -11,6 +11,8 @@ from typing import Any, Dict
 
 import requests
 
+from .config import DEFAULT_REQUEST_TIMEOUT
+
 
 class MoodleSectionError(Exception):
     """Exception raised for errors in section operations."""
@@ -43,7 +45,9 @@ def list_sections(
         }
     ]
     headers = {"Content-Type": "application/json"}
-    resp = session.post(url, json=data, headers=headers)
+    resp = session.post(
+        url, json=data, headers=headers, timeout=DEFAULT_REQUEST_TIMEOUT
+    )
     if resp.status_code != 200:
         raise MoodleSectionError(f"Failed to list sections. Status: {resp.status_code}")
     try:
@@ -95,7 +99,9 @@ def create_section(
         }
     ]
     headers = {"Content-Type": "application/json"}
-    resp = session.post(url, json=data, headers=headers)
+    resp = session.post(
+        url, json=data, headers=headers, timeout=DEFAULT_REQUEST_TIMEOUT
+    )
     if resp.status_code != 200:
         raise MoodleSectionError(
             f"Failed to create section. Status: {resp.status_code}"
@@ -175,7 +181,9 @@ def delete_section(
         }
     ]
     headers = {"Content-Type": "application/json"}
-    resp = session.post(url, json=data, headers=headers)
+    resp = session.post(
+        url, json=data, headers=headers, timeout=DEFAULT_REQUEST_TIMEOUT
+    )
     if resp.status_code != 200:
         raise MoodleSectionError(
             f"Failed to delete section. Status: {resp.status_code}"

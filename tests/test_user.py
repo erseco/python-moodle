@@ -34,7 +34,7 @@ def test_list_course_users(moodle, base_url, token):
         # Course with ID 1 is "Site home", usually has the admin.
         users = list_course_users(moodle, base_url, token, course_id=1)
     except MoodleUserError as e:
-        pytest.skip(f"Skipping list users test: {e}")
+        pytest.fail(f"Could not list course users: {e}")
 
     assert isinstance(users, list)
     assert len(users) > 0

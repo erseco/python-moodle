@@ -5,6 +5,7 @@ Lazy login on first access and cache sessions per environment.
 
 from __future__ import annotations
 
+import os
 import threading
 from typing import TYPE_CHECKING
 
@@ -166,7 +167,7 @@ class MoodleSession:
         """
         from .settings import load_settings
 
-        env_key = (env or "local").lower()
+        env_key = (env or os.getenv("MOODLE_ENV", "local")).lower()
         if env_key not in cls._cache:
             cls._cache[env_key] = cls(load_settings(env_key))
         return cls._cache[env_key]

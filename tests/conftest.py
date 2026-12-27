@@ -273,10 +273,8 @@ def create_temporary_course():
         ``(session, base_url, sesskey, *, prefix, **create_course_kwargs) ->
         dict`` that builds a highly-unique ``shortname``/``fullname`` from
         ``prefix``, creates the course serialized across pytest-xdist
-        workers (see :func:`_course_creation_lock`), and calls
-        ``pytest.skip(...)`` with a clear reason instead of raising if
-        creation fails, matching the most defensive of the previously
-        duplicated per-file fixtures.
+        workers (see :func:`_course_creation_lock`), and reports
+        a setup failure when course creation fails.
     """
 
     def _create(session, base_url, sesskey, *, prefix, **create_course_kwargs):
@@ -301,7 +299,7 @@ def create_temporary_course():
                     **create_course_kwargs,
                 )
         except MoodleCourseError as e:
-            pytest.skip(f"Could not create temporary course ({prefix}): {e}")
+            pytest.fail(f"Could not create temporary course ({prefix}): {e}")
 
     return _create
 

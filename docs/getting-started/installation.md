@@ -1,56 +1,28 @@
 # Installation
 
-`python-moodle` requires Python 3.9+ and can be installed in several ways.
-
-!!! note "Package name vs. command name"
-    The package is published as **`python-moodle`** (that's what you `pip install`
-    and `import py_moodle`), and the CLI is available under **two equivalent
-    command names**: **`python-moodle`** (used throughout these docs) and the
-    shorter alias **`py-moodle`**. Use whichever you prefer.
-
-## Method 1: PyPI (Recommended)
+Use Python 3.9 or later. These commands create an isolated environment on
+macOS or Linux and install the latest release from PyPI.
 
 ```bash
-pip install python-moodle
-```
-
-## Method 2: From Source
-
-Clone the repository and install:
-
-```bash
-git clone https://github.com/erseco/python-moodle.git
-cd python-moodle
-pip install .
-```
-
-This makes the `python-moodle` command (and its `py-moodle` alias) available system-wide.
-
-## Method 3: Development Installation
-
-For development or to get the latest features:
-
-```bash
-git clone https://github.com/erseco/python-moodle.git
-cd python-moodle
-pip install -e .
-```
-
-The `-e` flag installs in "editable" mode, so changes to the source code are immediately available.
-
-## Verify Installation
-
-Test that the CLI is properly installed (either command works):
-
-```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install python-moodle
 python-moodle --help
-# or, equivalently, the shorter alias:
-py-moodle --help
 ```
 
-You should see the main help screen with available commands.
+The package provides two equivalent commands, `python-moodle` and `py-moodle`.
+Python scripts import `py_moodle`.
 
-## Next Steps
+## Run the development version
 
-- [Configure your Moodle credentials](configuration.md)
-- [Try your first commands](quickstart.md)
+If your release lacks a command documented on the main branch, install the
+checkout in your active virtual environment.
+
+```bash
+git clone https://github.com/erseco/python-moodle.git
+cd python-moodle
+python -m pip install -e ".[dev]"
+python-moodle --help
+```
+
+Continue with [configuration](configuration.md).

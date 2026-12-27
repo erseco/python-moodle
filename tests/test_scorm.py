@@ -5,7 +5,6 @@ from pathlib import Path
 import pytest
 
 from py_moodle.course import (
-    create_course,
     delete_course,
     get_course_with_sections_and_modules,
 )
@@ -14,7 +13,7 @@ from py_moodle.course import (
 from py_moodle.module import delete_module
 
 # Import the new scorm functionality
-from py_moodle.scorm import MoodleScormError, add_scorm
+from py_moodle.scorm import MoodleScormError, add_scorm, add_scorm_ajax
 
 # --- Fixtures ---
 
@@ -40,7 +39,7 @@ def scorm_zip_path() -> Path:
 
 
 @pytest.fixture(scope="module")
-def temporary_course_for_scorm(request):
+def temporary_course_for_scorm(request, create_temporary_course):
     """Creates a temporary course for the SCORM tests and deletes it afterwards."""
     target = request.config.moodle_target
     from py_moodle.auth import login
@@ -54,18 +53,7 @@ def temporary_course_for_scorm(request):
     base_url = target.url
     sesskey = moodle_session.sesskey
 
-    fullname = f"Test Course For SCORM {random.randint(1000, 9999)}"
-    shortname = f"TCSCRM{random.randint(1000, 9999)}"
-
-    course = create_course(
-        session=moodle_session,
-        base_url=base_url,
-        sesskey=sesskey,
-        fullname=fullname,
-        shortname=shortname,
-        categoryid=1,
-        numsections=1,
-    )
+    course = create_temporary_course(moodle_session, base_url, sesskey, prefix="TCSCRM")
 
     yield course
 
@@ -97,7 +85,10 @@ def first_section_id_for_scorm(moodle, request, temporary_course_for_scorm) -> i
 # --- Test ---
 
 
+@pytest.mark.parametrize("upload", [add_scorm, add_scorm_ajax])
 def test_add_scorm(
+    upload,
+    monkeypatch,
     moodle,
     request,
     temporary_course_for_scorm,
@@ -115,10 +106,13 @@ def test_add_scorm(
     scorm_name = f"Test SCORM {random.randint(1000, 9999)}"
     intro_text = "A test SCORM package uploaded via script."
 
+    if upload is add_scorm_ajax:
+        monkeypatch.setattr(moodle, "webservice_token", None)
+
     # 1. Create the SCORM package
     new_cmid = None
     try:
-        new_cmid = add_scorm(
+        new_cmid = upload(
             session=moodle,
             base_url=base_url,
             sesskey=sesskey,

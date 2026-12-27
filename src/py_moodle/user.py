@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional
 import requests
 from bs4 import BeautifulSoup
 
+from .config import DEFAULT_REQUEST_TIMEOUT
 from .permissions import requires_role
 
 
@@ -60,12 +61,14 @@ def _create_user_form(
     }
     payload.update(kwargs)
 
-    resp = session.post(post_url, data=payload, allow_redirects=False)
+    resp = session.post(
+        post_url, data=payload, allow_redirects=False, timeout=DEFAULT_REQUEST_TIMEOUT
+    )
 
     if resp.status_code == 303 and "Location" in resp.headers:
         time.sleep(1)
         user_list_url = f"{base_url}/admin/user.php"
-        users_page = session.get(user_list_url)
+        users_page = session.get(user_list_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         soup = BeautifulSoup(users_page.text, "lxml")
 
         email_cell = soup.find("td", string=email)
@@ -98,7 +101,7 @@ def _delete_user_form(
     """
     # Step 1: GET the user list page to find the specific delete link for the user.
     user_list_page_url = f"{base_url}/admin/user.php"
-    resp_list = session.get(user_list_page_url)
+    resp_list = session.get(user_list_page_url, timeout=DEFAULT_REQUEST_TIMEOUT)
     if resp_list.status_code != 200:
         raise MoodleUserError(
             f"Could not load the user list page. Status: {resp_list.status_code}"
@@ -119,7 +122,9 @@ def _delete_user_form(
     final_delete_url = delete_link["data-modal-destination"]
 
     # Step 3: Perform a GET request to the final deletion URL.
-    resp_delete = session.get(final_delete_url, allow_redirects=False)
+    resp_delete = session.get(
+        final_delete_url, allow_redirects=False, timeout=DEFAULT_REQUEST_TIMEOUT
+    )
 
     # A successful deletion redirects (303) back to the user list page.
     if resp_delete.status_code == 303 and "user.php" in resp_delete.headers.get(
@@ -145,7 +150,7 @@ def list_course_users(
         "moodlewsrestformat": "json",
         "courseid": course_id,
     }
-    resp = session.post(url, data=params)
+    resp = session.post(url, data=params, timeout=DEFAULT_REQUEST_TIMEOUT)
     if resp.status_code != 200:
         raise MoodleUserError(f"Failed to list users. Status: {resp.status_code}")
 
@@ -203,7 +208,7 @@ def create_user(
         for i, (key, value) in enumerate(user_data.items()):
             params[f"users[0][{key}]"] = value
 
-        resp = session.post(url, data=params)
+        resp = session.post(url, data=params, timeout=DEFAULT_REQUEST_TIMEOUT)
         if resp.status_code != 200:
             raise MoodleUserError(f"Failed to create user. Status: {resp.status_code}")
 
@@ -263,7 +268,7 @@ def delete_user(
             "moodlewsrestformat": "json",
             "userids[0]": user_id,
         }
-        resp = session.post(url, data=params)
+        resp = session.post(url, data=params, timeout=DEFAULT_REQUEST_TIMEOUT)
         if resp.status_code != 200:
             raise MoodleUserError(f"Failed to delete user. Status: {resp.status_code}")
 

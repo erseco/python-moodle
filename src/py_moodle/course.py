@@ -16,11 +16,21 @@ from typing import Any, Dict, List, Literal, Optional
 import requests
 from bs4 import BeautifulSoup
 
-from .http import MoodleHttpError, request_form_post
+from .config import DEFAULT_REQUEST_TIMEOUT
+from .http import (
+    MoodleHttpError,
+    MoodleWebserviceError,
+    request_ajax,
+    request_form_post,
+    request_html_get,
+)
 from .permissions import requires_role
 from .transport import TransportError, TransportUnavailableError
 from .transport import ajax as ajax_transport
 from .transport import webservice as webservice_transport
+
+# Only read after a write. Never repeat the original form submission.
+_READ_DELAYS = (0, 0.1, 0.3, 0.6)
 
 
 class MoodleCourseError(Exception):
@@ -97,18 +107,20 @@ def get_course_context_id(
 
     course_page_url = f"{base_url}/course/view.php?id={course_id}"
     try:
-        resp = session.get(course_page_url)
-        resp.raise_for_status()
+        resp = request_html_get(session, course_page_url)
         # Search for "courseContextId":123 or "contextid":123 in the page's JS
         match = re.search(
             r'["\'](?:courseContextId|contextid)["\']\s*:\s*(\d+)', resp.text
         )
         if match:
             return int(match.group(1))
+        context = BeautifulSoup(resp.text, "lxml").select_one('input[name="contextid"]')
+        if context and str(context.get("value", "")).isdigit():
+            return int(context["value"])
         raise MoodleCourseError(
             f"Could not determine course context ID for course {course_id} from page source."
         )
-    except requests.RequestException as e:
+    except MoodleHttpError as e:
         raise MoodleCourseError(f"Failed to fetch course page to get context ID: {e}")
 
 
@@ -118,6 +130,7 @@ def list_courses(
     *,
     token: str | None = None,
     sesskey: str | None = None,
+    course_id: int | None = None,
 ) -> List[Dict[str, Any]]:
     """List all courses visible to the user.
 
@@ -135,6 +148,7 @@ def list_courses(
         base_url: Base URL of the Moodle instance.
         token: Webservice token for REST API (optional, preferred).
         sesskey: Session key for AJAX calls (optional, fallback).
+        course_id: Restrict the result to this course on the server.
 
     Returns:
         List[Dict[str, Any]]: List of course dictionaries.
@@ -151,7 +165,11 @@ def list_courses(
     if token:
         try:
             result = webservice_transport.call(
-                session, base_url, "core_course_get_courses", token
+                session,
+                base_url,
+                "core_course_get_courses",
+                token,
+                {"options[ids][0]": course_id} if course_id is not None else None,
             )
             # Sort by ID ascending before returning
             return sorted(result, key=lambda c: c.get("id", 0))
@@ -171,12 +189,110 @@ def list_courses(
 
     try:
         result = ajax_transport.call(
-            session, base_url, "core_course_get_courses", sesskey
+            session,
+            base_url,
+            "core_course_get_courses",
+            sesskey,
+            {"options": {"ids": [course_id]}} if course_id is not None else None,
         )
         # Sort by ID ascending before returning
         return sorted(result, key=lambda c: c.get("id", 0))
     except TransportError as exc:
         raise MoodleCourseError(str(exc)) from exc
+
+
+def _by_shortname(
+    session: requests.Session,
+    base_url: str,
+    sesskey: str,
+    shortname: str,
+    token: str | None = None,
+) -> Dict[str, Any] | None:
+    """Use a targeted REST lookup, falling back only for unavailable services."""
+    if token is None:
+        token = getattr(session, "webservice_token", None)
+    if token:
+        try:
+            result = webservice_transport.call(
+                session,
+                base_url,
+                "core_course_get_courses_by_field",
+                token,
+                {"field": "shortname", "value": shortname},
+            )
+        except TransportUnavailableError:
+            token = ""  # Fall back to the authenticated web session.
+        except TransportError as exc:
+            # Custom services may allow get_courses but not get_courses_by_field.
+            if not isinstance(
+                exc.__cause__, MoodleWebserviceError
+            ) or exc.__cause__.errorcode not in (
+                "accessexception",
+                "servicenotavailable",
+            ):
+                raise MoodleCourseError(str(exc)) from exc
+        else:
+            if (
+                not isinstance(result, dict)
+                or not isinstance(result.get("courses"), list)
+                or result.get("warnings")
+            ):
+                raise MoodleCourseError("Moodle could not verify the course shortname.")
+            return next(
+                (c for c in result["courses"] if c.get("shortname") == shortname), None
+            )
+
+    courses = list_courses(session, base_url, token=token, sesskey=sesskey)
+    return next((c for c in courses if c.get("shortname") == shortname), None)
+
+
+class CourseBatch:
+    """Shortname index for one explicit, sequential provisioning batch.
+
+    Pass the same instance to successive ensure_course calls, then discard it.
+    The first lookup loads the visible courses. Successful ensures update the
+    index. Start a new batch after external edits or a change of identity.
+    """
+
+    def __init__(self) -> None:
+        self._session = None
+        self._base_url = None
+        self._courses: dict[str, dict] = {}
+
+    def lookup(
+        self,
+        session: requests.Session,
+        base_url: str,
+        sesskey: str,
+        token: str | None,
+        shortname: str,
+    ) -> Dict[str, Any] | None:
+        """Load the catalog once, never across sessions or sites."""
+        if self._session is None:
+            courses = list_courses(session, base_url, token=token, sesskey=sesskey)
+            self._courses = {c["shortname"]: c for c in courses}
+            self._session, self._base_url = session, base_url
+        if session is not self._session or self._base_url != base_url:
+            raise ValueError("Use a new CourseBatch for each Moodle session and site.")
+        return self._courses.get(shortname)
+
+
+def _redirect_id(base_url: str, location: str, expected_path: str) -> int | None:
+    """Accept an unambiguous ID only from the expected local Moodle page."""
+    target = urllib.parse.urlsplit(
+        urllib.parse.urljoin(f"{base_url}/course/edit.php", location)
+    )
+    expected = urllib.parse.urlsplit(f"{base_url}/{expected_path}")
+    if (target.scheme, target.netloc, target.path) != (
+        expected.scheme,
+        expected.netloc,
+        expected.path,
+    ):
+        return None
+    ids = urllib.parse.parse_qs(target.query, keep_blank_values=True).get("id", [])
+    if len(ids) == 1 and ids[0].isdecimal() and int(ids[0]) > 0:
+        return int(ids[0])
+    return None
 
 
 @requires_role("manager")
@@ -218,9 +334,6 @@ def create_course(
     """
     from datetime import datetime
 
-    # Try both /course/edit.php and /course/edit.php?category=...
-    # Some sandboxes require the category param, others not.
-
     now = datetime.now()
     if startdate is None:
         startdate = {
@@ -239,14 +352,6 @@ def create_course(
             "hour": 0,
             "minute": 0,
         }
-
-    # Get a draft itemid for summary_editor (optional, fallback to 0)
-    try:
-        from py_moodle.draftfile import get_new_draft_itemid
-
-        get_new_draft_itemid(session, base_url, sesskey)
-    except Exception:
-        pass
 
     import random
 
@@ -344,51 +449,34 @@ def create_course(
             )
 
     if resp.status_code in (303, 302):
-        location = resp.headers.get("Location", "")
-        # Parse the course ID from the redirect URL.
-        from urllib.parse import parse_qs, urlparse
-
-        parsed_url = urlparse(location)
-        query_params = parse_qs(parsed_url.query)
-        course_id_str = query_params.get("id", [None])[0]
-        course_id = (
-            int(course_id_str) if course_id_str and course_id_str.isdigit() else None
+        course_id = _redirect_id(
+            base_url, resp.headers.get("Location", ""), "course/view.php"
         )
-
-        # If the ID is missing in the redirect, attempt to find the course by listing courses.
-        time.sleep(1)  # Give the server a moment to process the creation
-        all_courses = list_courses(
-            session,
-            base_url,
-            token=getattr(session, "webservice_token", None),
-            sesskey=sesskey,
-        )
-        newly_created = next(
-            (c for c in all_courses if c["shortname"] == shortname), None
-        )
-        if newly_created and "id" in newly_created:
-            return newly_created
-        return {"id": None, "fullname": fullname, "shortname": shortname}
-
-        # Optionally, fetch course info if id was found
         if course_id:
-            return {"id": course_id, "fullname": fullname, "shortname": shortname}
-        else:
-            return {"id": None, "fullname": fullname, "shortname": shortname}
-    elif resp.status_code == 200 and "course/view.php?id=" in resp.text:
-        # Find the id in the returned HTML
-        import re
+            return {
+                "id": course_id,
+                "fullname": fullname,
+                "shortname": shortname,
+                "categoryid": categoryid,
+                "visible": visible,
+            }
+    elif (
+        resp.status_code != 200
+        or "course/view.php?id=" not in resp.text
+        or "_qf__course_edit_form" in resp.text
+    ):
+        raise MoodleCourseError(f"Failed to create course. Status: {resp.status_code}")
 
-        m = re.search(r"course/view\.php\?id=(\d+)", resp.text)
-        course_id = int(m.group(1)) if m else None
-        if course_id:
-            return {"id": course_id, "fullname": fullname, "shortname": shortname}
-        else:
-            return {"id": None, "fullname": fullname, "shortname": shortname}
-    else:
-        raise MoodleCourseError(
-            f"Failed to create course. Status: {resp.status_code} - {resp.text[:500]}"
-        )
+    # A category URL or a navigation link does not identify a created course.
+    for delay in _READ_DELAYS:
+        if delay:
+            time.sleep(delay)
+        created = _by_shortname(session, base_url, sesskey, shortname)
+        if created and created.get("id"):
+            return created
+    raise MoodleCourseError(
+        "Could not verify the new course ID. Check Moodle before creating it again."
+    )
 
 
 def _extract_course_edit_form_data(soup: BeautifulSoup) -> Dict[str, Any]:
@@ -483,14 +571,13 @@ def update_course_basic(
         MoodleCourseError: If the update request fails.
     """
     if fullname is None and categoryid is None:
-        courses = list_courses(session, base_url, sesskey=sesskey)
+        courses = list_courses(session, base_url, sesskey=sesskey, course_id=courseid)
         return next((c for c in courses if c.get("id") == courseid), {})
 
     edit_url = f"{base_url}/course/edit.php?id={courseid}"
     try:
-        resp = session.get(edit_url)
-        resp.raise_for_status()
-    except requests.RequestException as e:
+        resp = request_html_get(session, edit_url)
+    except MoodleHttpError as e:
         raise MoodleCourseError(
             f"Failed to load course edit form for course {courseid}: {e}"
         )
@@ -515,6 +602,7 @@ def update_course_basic(
         data=encoded_payload,
         headers=headers,
         allow_redirects=False,
+        timeout=DEFAULT_REQUEST_TIMEOUT,
     )
 
     if resp2.status_code == 200 and "_qf__course_edit_form" in resp2.text:
@@ -527,7 +615,9 @@ def update_course_basic(
             f"Failed to update course {courseid}. Status: {resp2.status_code}"
         )
 
-    updated_courses = list_courses(session, base_url, sesskey=sesskey)
+    updated_courses = list_courses(
+        session, base_url, sesskey=sesskey, course_id=courseid
+    )
     updated = next((c for c in updated_courses if c.get("id") == courseid), None)
     if updated is None:
         raise MoodleCourseError(f"Course {courseid} could not be found after updating.")
@@ -544,11 +634,12 @@ def ensure_course(
     category_id: int,
     token: str | None = None,
     update: bool = False,
+    batch: CourseBatch | None = None,
     **create_kwargs: Any,
 ) -> EnsureCourseResult:
     """Ensure a course with the given shortname exists.
 
-    Looks up an existing course by ``shortname`` via ``list_courses()``. If no
+    Looks up a course by exact shortname via REST, AJAX or a batch index. If no
     course with that shortname is found, creates one via ``create_course()``.
     If a course is found and ``update`` is False, the existing course is left
     untouched: if ``fullname``/``category_id`` match the request the result is
@@ -565,9 +656,10 @@ def ensure_course(
         shortname: Unique shortname used to look up an existing course.
         fullname: Desired full name of the course.
         category_id: Desired category ID of the course.
-        token: Optional webservice token, forwarded to ``list_courses``.
+        token: Optional webservice token for targeted course lookup.
         update: If True and a course is found, apply a safe update to
             ``fullname``/``category_id`` instead of leaving it untouched.
+        batch: Optional shortname index shared within a provisioning run.
         **create_kwargs: Extra keyword arguments forwarded to
             ``create_course`` when a new course must be created (e.g.
             ``visible``, ``summary``, ``numsections``).
@@ -579,9 +671,10 @@ def ensure_course(
     Raises:
         MoodleCourseError: If listing, creating, or updating fails.
     """
-    existing_courses = list_courses(session, base_url, token=token, sesskey=sesskey)
-    existing = next(
-        (c for c in existing_courses if c.get("shortname") == shortname), None
+    existing = (
+        batch.lookup(session, base_url, sesskey, token, shortname)
+        if batch is not None
+        else _by_shortname(session, base_url, sesskey, shortname, token)
     )
 
     if existing is None:
@@ -594,6 +687,8 @@ def ensure_course(
             categoryid=category_id,
             **create_kwargs,
         )
+        if batch is not None:
+            batch._courses[shortname] = created
         return EnsureCourseResult(status="created", course=created)
 
     differences: Dict[str, tuple] = {}
@@ -619,6 +714,8 @@ def ensure_course(
     updated_course = update_course_basic(
         session, base_url, sesskey, existing["id"], **update_kwargs
     )
+    if batch is not None:
+        batch._courses[shortname] = updated_course
     return EnsureCourseResult(status="updated", course=updated_course)
 
 
@@ -631,6 +728,7 @@ def create_or_update_course(
     fullname: str,
     category_id: int,
     token: str | None = None,
+    batch: CourseBatch | None = None,
     **create_kwargs: Any,
 ) -> EnsureCourseResult:
     """Create a course, or update it if one with the shortname already exists.
@@ -647,7 +745,8 @@ def create_or_update_course(
         shortname: Unique shortname used to look up an existing course.
         fullname: Desired full name of the course.
         category_id: Desired category ID of the course.
-        token: Optional webservice token, forwarded to ``list_courses``.
+        token: Optional webservice token for targeted course lookup.
+        batch: Optional shortname index shared within a provisioning run.
         **create_kwargs: Extra keyword arguments forwarded to
             ``create_course`` when a new course must be created.
 
@@ -658,6 +757,8 @@ def create_or_update_course(
     Raises:
         MoodleCourseError: If listing, creating, or updating fails.
     """
+    if batch is not None:
+        create_kwargs["batch"] = batch
     return ensure_course(
         session,
         base_url,
@@ -697,7 +798,7 @@ def delete_course(
     import re
 
     url = f"{base_url}/course/delete.php?id={courseid}"
-    resp = session.get(url)
+    resp = session.get(url, timeout=DEFAULT_REQUEST_TIMEOUT)
     if resp.status_code != 200:
         raise MoodleCourseError(
             f"Failed to access course delete page. Status: {resp.status_code}"
@@ -733,6 +834,7 @@ def delete_course(
         data=payload,
         headers=headers,
         allow_redirects=True,
+        timeout=DEFAULT_REQUEST_TIMEOUT,
     )
     # Consider it a success if there is no error and the confirmation form is not shown again
     if resp2.status_code != 200 or '<form method="post" action="' in resp2.text:
@@ -770,32 +872,17 @@ def get_course(
     """
     if token:
         try:
-            url = f"{base_url}/webservice/rest/server.php"
-            params = {
-                "wstoken": token,
-                "wsfunction": "core_course_get_contents",
-                "moodlewsrestformat": "json",
-                "courseid": courseid,
-            }
-            resp = session.post(url, data=params)
-            resp.raise_for_status()
-
-            # If Moodle returns an empty response, it is not valid JSON.
-            if not resp.text or not resp.text.strip():
-                raise MoodleCourseError("Empty response from webservice")
-
-            result = resp.json()
-            if isinstance(result, dict) and "exception" in result:
-                raise MoodleCourseError(f"Webservice error: {result.get('message')}")
-
+            result = webservice_transport.call(
+                session,
+                base_url,
+                "core_course_get_contents",
+                token,
+                {"courseid": courseid},
+            )
             if isinstance(result, list):
-                return result  # Success: return the content
-
-            # If the format is unexpected, force the fallback
-            raise MoodleCourseError("Unexpected format from webservice")
-
-        except (requests.RequestException, json.JSONDecodeError, MoodleCourseError):
-            # Any failure here triggers the AJAX method.
+                return result
+        except TransportError:
+            # This operation is read-only and can fall back to the web session.
             pass
 
     # Fallback to AJAX if there is no token or the token method failed.
@@ -812,35 +899,40 @@ def get_course(
             "args": {"courseid": courseid},
         }
     ]
-    resp = session.post(url, json=data)
-    if resp.status_code != 200:
-        raise MoodleCourseError(
-            f"Failed to get course state via AJAX. Status: {resp.status_code}"
-        )
     try:
-        result = resp.json()
-        if result and isinstance(result, list) and result[0].get("error"):
-            raise MoodleCourseError(
-                result[0].get("exception", {}).get("message", "Unknown AJAX error")
-            )
-
+        result = request_ajax(session, url, data)
         course_state = json.loads(result[0]["data"])
         sections = course_state.get("section", [])
-        modules_by_id = {str(m["id"]): m for m in course_state.get("cm", [])}
-
+        # Unlike REST, Moodle's format state may expose database IDs as
+        # decimal strings. Use the same ID types on both transports.
+        modules_by_id = {}
+        for module in course_state.get("cm", []):
+            module["id"] = int(module["id"])
+            modules_by_id[module["id"]] = module
         for section in sections:
-            module_ids = section.get("cmlist", [])
+            section["id"] = int(section["id"])
+            for field in ("number", "section"):
+                if field in section:
+                    section[field] = int(section[field])
+            module_ids = [int(mid) for mid in section.get("cmlist", [])]
             section["modules"] = [
-                modules_by_id[str(mod_id)]
+                modules_by_id[mod_id]
                 for mod_id in module_ids
-                if str(mod_id) in modules_by_id
+                if mod_id in modules_by_id
             ]
             if "cmlist" in section:
                 del section["cmlist"]
 
         return sections
-    except Exception as e:
-        raise MoodleCourseError(f"Failed to parse course state from AJAX: {e}")
+    except (
+        MoodleHttpError,
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        AttributeError,
+    ) as e:
+        raise MoodleCourseError(f"Failed to parse course state from AJAX: {e}") from e
 
 
 def get_course_with_sections_and_modules(
@@ -849,6 +941,8 @@ def get_course_with_sections_and_modules(
     sesskey: str,
     courseid: int,
     token: str = None,
+    *,
+    include_details: bool = True,
 ) -> Dict[str, Any]:
     """Return full course data with sections and modules.
 
@@ -858,6 +952,7 @@ def get_course_with_sections_and_modules(
         sesskey: Session key for AJAX calls.
         courseid: Identifier of the course to fetch.
         token: Webservice token (optional).
+        include_details: Fetch course name and shortname in addition to sections.
 
     Returns:
         Dict[str, Any]: Course dictionary with keys ``id``, ``fullname``,
@@ -866,17 +961,16 @@ def get_course_with_sections_and_modules(
     # 1. Get the main course structure (sections and modules)
     sections_list = get_course(session, base_url, sesskey, courseid, token=token)
 
-    # 2. Get top-level course details (like fullname, shortname)
-    all_courses = list_courses(session, base_url, token=token, sesskey=sesskey)
-    course_details = next((c for c in all_courses if c.get("id") == courseid), {})
-
-    # 3. Build the final, clean dictionary
-    course_summary = {
-        "id": courseid,
-        "fullname": course_details.get("fullname", "Unknown Course"),
-        "shortname": course_details.get("shortname", "N/A"),
-        "sections": [],
-    }
+    course_summary: Dict[str, Any] = {"id": courseid, "sections": []}
+    if include_details:
+        courses = list_courses(
+            session, base_url, token=token, sesskey=sesskey, course_id=courseid
+        )
+        details = next((c for c in courses if c.get("id") == courseid), {})
+        course_summary.update(
+            fullname=details.get("fullname", "Unknown Course"),
+            shortname=details.get("shortname", "N/A"),
+        )
 
     for s in sections_list:
         # The module list can be under "modules" (webservice) or "cmlist" (AJAX)
@@ -889,17 +983,20 @@ def get_course_with_sections_and_modules(
                 {
                     "id": m.get("id"),
                     "name": m.get("name"),
-                    "modname": m.get(
-                        "modname", m.get("mod", "unknown")
-                    ),  # "mod" is fallback for some AJAX calls
+                    # AJAX returns a translated label in modname and the
+                    # stable plugin identifier in module. REST uses modname.
+                    "modname": m.get("module")
+                    or m.get("modname", m.get("mod", "unknown")),
+                    **({"visible": m["visible"]} if "visible" in m else {}),
                 }
             )
 
         course_summary["sections"].append(
             {
                 "id": s.get("id"),
-                "section": s.get("section"),
-                "name": s.get("name"),
+                "section": s.get("section", s.get("number")),
+                **({"visible": s["visible"]} if "visible" in s else {}),
+                "name": s.get("name") or s.get("rawtitle") or s.get("title"),
                 "summary": s.get("summary", ""),
                 "modules": clean_modules,
             }
@@ -923,7 +1020,8 @@ def list_sections(course_contents: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     return [
         {
             "id": section.get("id"),
-            "section": section.get("section"),
+            "section": section.get("section", section.get("number")),
+            **({"visible": section["visible"]} if "visible" in section else {}),
             "name": section.get("name"),
             "summary": section.get("summary"),
             "modules": section.get("modules", []),
@@ -934,6 +1032,7 @@ def list_sections(course_contents: List[Dict[str, Any]]) -> List[Dict[str, Any]]
 
 __all__ = [
     "MoodleCourseError",
+    "CourseBatch",
     "ConfirmationRequired",
     "get_course_context_id",
     "list_courses",

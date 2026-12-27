@@ -19,6 +19,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .compat import get_session_compatibility
+from .config import DEFAULT_REQUEST_TIMEOUT
 from .course import get_course_context_id
 from .draftfile import upload_file_to_draft_area
 
@@ -99,7 +100,7 @@ def delete_folder(
 def _get_current_user_fullname(session: requests.Session, base_url: str) -> str:
     """Scrapes the user's full name from the profile dropdown."""
     try:
-        my_page_resp = session.get(f"{base_url}/my/")
+        my_page_resp = session.get(f"{base_url}/my/", timeout=DEFAULT_REQUEST_TIMEOUT)
         my_page_resp.raise_for_status()
         soup = BeautifulSoup(my_page_resp.text, "lxml")
         compatibility = get_session_compatibility(session)
@@ -118,7 +119,7 @@ def _get_folder_context_and_item_id(
     """Scrapes the contextid and persistent itemid from the folder edit page."""
     edit_url = f"{base_url}/course/modedit.php?update={cmid}"
     try:
-        resp = session.get(edit_url)
+        resp = session.get(edit_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         resp.raise_for_status()
         text = resp.text
 
@@ -185,11 +186,15 @@ def _manage_folder_file(
     elif ajax_action == "delete":
         url = f"{base_url}/repository/draftfiles_ajax.php?action=delete"
         payload = {**ajax_payload, "sesskey": sesskey, "itemid": itemid}
-        session.post(url, data=payload).raise_for_status()
+        session.post(
+            url, data=payload, timeout=DEFAULT_REQUEST_TIMEOUT
+        ).raise_for_status()
     elif ajax_action == "rename":
         url = f"{base_url}/repository/draftfiles_ajax.php?action=updatefile"
         payload = {**ajax_payload, "sesskey": sesskey, "itemid": itemid}
-        session.post(url, data=payload).raise_for_status()
+        session.post(
+            url, data=payload, timeout=DEFAULT_REQUEST_TIMEOUT
+        ).raise_for_status()
 
     time.sleep(1)
 
@@ -280,7 +285,7 @@ def list_folder_content(
     """Lists the files inside a folder module by parsing its view page."""
     view_url = f"{base_url}/mod/folder/view.php?id={cmid}"
     try:
-        resp = session.get(view_url)
+        resp = session.get(view_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "lxml")
         compatibility = get_session_compatibility(session)

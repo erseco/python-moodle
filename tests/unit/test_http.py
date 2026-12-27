@@ -459,3 +459,16 @@ def test_send_request_no_debug_trace_when_level_above_debug(caplog):
         request_html_get(session, "https://moodle.example.test/course/view.php?id=1")
 
     assert [r for r in caplog.records if r.name == "py_moodle.http"] == []
+
+
+def test_webservice_does_not_redirect_a_post():
+    """Never forward a webservice token or replay a write on redirect."""
+    session = StubSession(post_result=StubResponse(status_code=307))
+    with pytest.raises(MoodleHttpError, match="redirected"):
+        request_webservice(
+            session, "https://moodle.example.test", "fn", token=FAKE_TOKEN
+        )
+    (call,) = session.post_calls
+    assert call["kwargs"]["allow_redirects"] is False
+    assert call["kwargs"]["data"]["wstoken"] == FAKE_TOKEN
+    assert "params" not in call["kwargs"]

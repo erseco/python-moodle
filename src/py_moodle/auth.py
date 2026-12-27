@@ -13,6 +13,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import requests
 
 from .compat import DEFAULT_COMPATIBILITY, detect_moodle_compatibility
+from .config import DEFAULT_REQUEST_TIMEOUT
 
 #: Logger for authentication diagnostics. The CLI configures this logger's
 #: level and stderr handler via ``py_moodle.cli.output.configure_logging``
@@ -189,7 +190,7 @@ class MoodleAuth:
         """Perform standard Moodle login and set session cookies."""
         login_url = f"{self.base_url}/login/index.php"
         logger.debug("GET %s", login_url)
-        resp = self.session.get(login_url)
+        resp = self.session.get(login_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         logger.debug("Response %s %s", resp.status_code, _redact_url(resp.url))
         logintoken = self.compatibility.extract_login_token(resp.text)
 
@@ -202,7 +203,12 @@ class MoodleAuth:
         # Avoid logging sensitive information such as passwords.
         # Log only non-sensitive fields for debugging.
         logger.debug("POST %s with username=%s", login_url, self.username)
-        resp = self.session.post(login_url, data=payload, allow_redirects=True)
+        resp = self.session.post(
+            login_url,
+            data=payload,
+            allow_redirects=True,
+            timeout=DEFAULT_REQUEST_TIMEOUT,
+        )
         logger.debug("Response %s %s", resp.status_code, _redact_url(resp.url))
         # Authentication failed if redirected back to login page
         if "/login/index.php" in resp.url or "Invalid login" in resp.text:
@@ -223,7 +229,7 @@ class MoodleAuth:
 
         cas_login_url = f"{self.cas_url.rstrip('/')}/login?service={quote(service_url)}"
         logger.debug("GET %s", cas_login_url)
-        resp = self.session.get(cas_login_url)
+        resp = self.session.get(cas_login_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         logger.debug("Response %s %s", resp.status_code, _redact_url(resp.url))
         logger.debug("Response length: %d bytes", len(resp.text))
         if resp.status_code != 200:
@@ -258,7 +264,12 @@ class MoodleAuth:
         }
         logger.debug("POST %s payload=%s", cas_login_url, redacted_payload)
         # Keep session cookies in self.session
-        resp = self.session.post(cas_login_url, data=payload, allow_redirects=False)
+        resp = self.session.post(
+            cas_login_url,
+            data=payload,
+            allow_redirects=False,
+            timeout=DEFAULT_REQUEST_TIMEOUT,
+        )
         logger.debug("Response %s %s", resp.status_code, _redact_url(resp.url))
         logger.debug("Response headers: %s", _redact_headers(resp.headers))
         if resp.status_code not in (302, 303):
@@ -271,12 +282,14 @@ class MoodleAuth:
             raise LoginError("CAS login failed. No redirect to service with ticket.")
         logger.debug("Following redirect to %s", _redact_url(location))
         # Step 3: Follow redirect to Moodle with CAS ticket (keeping cookies)
-        resp2 = self.session.get(location, allow_redirects=True)
+        resp2 = self.session.get(
+            location, allow_redirects=True, timeout=DEFAULT_REQUEST_TIMEOUT
+        )
         logger.debug("Response %s %s", resp2.status_code, _redact_url(resp2.url))
         # Optionally, check if login was successful
         dashboard_url = f"{self.base_url}/my/"
         logger.debug("GET %s", dashboard_url)
-        resp3 = self.session.get(dashboard_url)
+        resp3 = self.session.get(dashboard_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         logger.debug(
             "Dashboard response %s %s", resp3.status_code, _redact_url(resp3.url)
         )
@@ -302,7 +315,7 @@ class MoodleAuth:
         Returns the sesskey as a string.
         """
         dashboard_url = f"{self.base_url}/my/"
-        resp = self.session.get(dashboard_url)
+        resp = self.session.get(dashboard_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         sesskey = self.compatibility.extract_sesskey(resp.text)
         if not sesskey:
             raise LoginError(
@@ -333,7 +346,7 @@ class MoodleAuth:
             "service": "moodle_mobile_app",
         }
         url = f"{self.base_url}/login/token.php"
-        resp = self.session.post(url, data=login_data)
+        resp = self.session.post(url, data=login_data, timeout=DEFAULT_REQUEST_TIMEOUT)
         if resp.status_code == 200:
             try:
                 data = resp.json()
@@ -380,7 +393,7 @@ def enable_webservice(
         "uploadfiles": 1,
         "submitbutton": "Save changes",
     }
-    resp = session.post(url, data=data)
+    resp = session.post(url, data=data, timeout=DEFAULT_REQUEST_TIMEOUT)
 
     logger.debug("POST %s -> %s", url, resp.status_code)
     if resp.status_code != 200:

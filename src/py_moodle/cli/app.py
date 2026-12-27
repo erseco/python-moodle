@@ -11,11 +11,16 @@ from dotenv import load_dotenv
 from . import (
     admin,
     categories,
+    cohorts,
     courses,
     doctor,
+    enrolments,
     folders,
+    groups,
     modules,
     pages,
+    provision,
+    reports,
     resources,
     sections,
     site,
@@ -24,7 +29,7 @@ from . import (
 )
 from .output import configure_logging
 
-load_dotenv()
+load_dotenv(".env")
 
 app = typer.Typer(
     help="A CLI to manage Moodle via AJAX sessions and web services.",
@@ -41,6 +46,7 @@ def main(
         "local",
         "--env",
         "-e",
+        envvar="MOODLE_ENV",
         help="Environment to use: local | staging | prod (also respects MOODLE_ENV)",
     ),
     quiet: bool = typer.Option(
@@ -106,6 +112,14 @@ app.add_typer(urls.app, name="urls")
 app.add_typer(site.app, name="site")
 app.add_typer(doctor.app, name="doctor")
 
-# ...and so on for each new command group you create.
+app.add_typer(enrolments.app, name="enrolments")
+app.add_typer(groups.app, name="groups")
+app.add_typer(cohorts.app, name="cohorts")
+app.add_typer(reports.app, name="reports")
+app.command("plan")(provision.plan)
+app.command("apply")(provision.apply)
+app.command("export")(provision.export)
+sections.app.command("ensure")(provision.section)
+modules.app.command("ensure")(provision.content)
 
 __all__ = ["app"]

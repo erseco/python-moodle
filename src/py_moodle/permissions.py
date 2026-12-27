@@ -7,6 +7,8 @@ from typing import Callable
 
 import requests
 
+from .config import DEFAULT_REQUEST_TIMEOUT
+
 ROLE_HIERARCHY: dict[str, int] = {"user": 0, "manager": 1, "admin": 2}
 
 
@@ -32,13 +34,15 @@ def get_user_role(session: requests.Session, base_url: str) -> str:
     if cached:
         return cached
 
-    resp = session.get(f"{base_url}/my/")
+    resp = session.get(f"{base_url}/my/", timeout=DEFAULT_REQUEST_TIMEOUT)
     resp.raise_for_status()
 
     if 'data-key="siteadminnode"' in resp.text:
         role = "admin"
     else:
-        manage_resp = session.get(f"{base_url}/course/management.php")
+        manage_resp = session.get(
+            f"{base_url}/course/management.php", timeout=DEFAULT_REQUEST_TIMEOUT
+        )
         role = "manager" if manage_resp.status_code == 200 else "user"
 
     setattr(session, "_moodle_role", role)

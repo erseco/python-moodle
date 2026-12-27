@@ -1,5 +1,7 @@
 """Resource module commands for ``py-moodle``."""
 
+from pathlib import Path
+
 import typer
 
 from py_moodle.cli.feedback import error, success, upload_progress
@@ -22,8 +24,13 @@ def add_a_resource(
         ..., "--section-id", help="ID of the section to add the resource to."
     ),
     name: str = typer.Option(..., "--name", help="Name/title of the resource."),
-    file: typer.FileText = typer.Option(
-        ..., "--file", help="Path to the file to upload."
+    file: Path = typer.Option(
+        ...,
+        "--file",
+        exists=True,
+        dir_okay=False,
+        readable=True,
+        help="Path to the file to upload.",
     ),
     intro: str = typer.Option(
         "", "--intro", help="Introduction or description for the resource."
@@ -32,7 +39,7 @@ def add_a_resource(
     """Add a new resource (single file) to a course section."""
     ms = MoodleSession.get(ctx.obj["env"])
     try:
-        with upload_progress(ctx, file.name) as progress_callback:
+        with upload_progress(ctx, str(file)) as progress_callback:
             new_cmid = add_resource(
                 session=ms.session,
                 base_url=ms.settings.url,
@@ -40,7 +47,7 @@ def add_a_resource(
                 course_id=course_id,
                 section_id=section_id,
                 name=name,
-                file_path=file.name,
+                file_path=str(file),
                 intro=intro,
                 progress_callback=progress_callback,
             )

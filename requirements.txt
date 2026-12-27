@@ -2,6 +2,7 @@
 
 # main dependencies 
 requests
+requests-toolbelt>=1.0.0
 beautifulsoup4
 lxml
 python-dotenv

@@ -1,5 +1,6 @@
 """Module-related commands for ``py-moodle``."""
 
+from pathlib import Path
 from typing import Optional
 
 import typer
@@ -14,7 +15,7 @@ from py_moodle.module import (
     format_module_table,
     get_module_info,
 )
-from py_moodle.scorm import MoodleScormError, add_scorm
+from py_moodle.scorm import MoodleScormError, add_scorm, add_scorm_ajax
 from py_moodle.session import MoodleSession
 
 app = typer.Typer(
@@ -120,8 +121,13 @@ def add_a_scorm_cmd(
         ..., "--section-id", help="ID of the section to add the SCORM to."
     ),
     name: str = typer.Option(..., "--name", help="Name of the SCORM package."),
-    file_path: typer.FileText = typer.Option(
-        ..., "--file", help="Path to the SCORM package .zip file."
+    file_path: Path = typer.Option(
+        ...,
+        "--file",
+        exists=True,
+        dir_okay=False,
+        readable=True,
+        help="Path to the SCORM package .zip file.",
     ),
     intro: str = typer.Option(
         "", "--intro", help="Introduction or description for the SCORM."
@@ -135,7 +141,7 @@ def add_a_scorm_cmd(
         help="Preview the SCORM package that would be added without uploading it.",
     ),
 ):
-    """Add a new SCORM package to a course section."""
+    """Upload SCORM via web services when a token exists or via the web session."""
     if dry_run:
         plan = {
             "action": "add_scorm",
@@ -143,7 +149,7 @@ def add_a_scorm_cmd(
             "target": {"course_id": course_id, "section_id": section_id},
             "parameters": {
                 "name": name,
-                "file_path": file_path.name,
+                "file_path": str(file_path),
                 "intro": intro,
             },
         }
@@ -152,22 +158,35 @@ def add_a_scorm_cmd(
 
     ms = MoodleSession.get(ctx.obj["env"])
     try:
+        # Select the transport once, before writing. Retrying a failed
+        # upload via the other backend risks creating duplicate content.
+        add_package = add_scorm if ms.token else add_scorm_ajax
         with upload_progress(
-            ctx, file_path.name, output_format=output
+            ctx, str(file_path), output_format=output
         ) as progress_callback:
-            new_cmid = add_scorm(
+            new_cmid = add_package(
                 session=ms.session,
                 base_url=ms.settings.url,
                 sesskey=ms.sesskey,
                 course_id=course_id,
                 section_id=section_id,
                 name=name,
-                file_path=file_path.name,
+                file_path=str(file_path),
                 intro=intro,
                 progress_callback=progress_callback,
             )
         if output == OutputFormat.TABLE:
             success(ctx, f"SCORM package added. New module ID (cmid): {new_cmid}")
+        else:
+            emit(
+                {
+                    "cmid": new_cmid,
+                    "course_id": course_id,
+                    "section_id": section_id,
+                    "name": name,
+                },
+                output,
+            )
     except MoodleScormError as e:
         error(ctx, f"Error adding SCORM package: {e}")
         raise typer.Exit(1)

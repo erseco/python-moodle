@@ -121,6 +121,7 @@ nav:
       - Category: api/category.md
       - Section: api/section.md
       - Ensure: api/ensure.md
+      - Provisioning: api/provision.md
     - Content Modules:
       - Module: api/module.md
       - Label: api/label.md
@@ -135,8 +136,15 @@ nav:
       - Draftfile: api/draftfile.md
     - User Management:
       - User: api/user.md
+      - Enrolments: api/enrolments.md
+      - Groups: api/groups.md
+      - Cohorts: api/cohorts.md
+      - Reports: api/reports.md
   - Examples: examples.md
   - Recipes: recipes.md
+  - Course provisioning: provisioning.md
+  - Enrolments and groups: enrolments.md
+  - Reports: reports.md
   - Development: development.md
   - Troubleshooting: troubleshooting.md
   - Improvement Roadmap: roadmap-plan.md

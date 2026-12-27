@@ -15,18 +15,8 @@ python -m venv env
 source env/bin/activate  # On Windows: env\Scripts\activate
 
 # Install in development mode
-pip install -e .
+python -m pip install -e ".[dev]"
 
-```
-
-### 2. Development Dependencies
-
-```bash
-# Core development tools
-pip install black isort flake8 pytest
-
-# Documentation tools (Zensical requires Python 3.10+)
-pip install zensical mkdocstrings[python]
 ```
 
 ## Code Style and Standards
@@ -167,14 +157,14 @@ pytest tests/unit
 # Moodle-backed integration tests (opt in; require a live instance)
 make test-local
 make test-staging
-pytest --integration --moodle-env local -m integration -n auto
+pytest --integration --moodle-env local -m integration -n auto --dist loadfile
 
 # Full local workflow (starts Docker, waits for Moodle, then runs integration tests)
 make test
 ```
 
 `make test-unit` maps to `pytest tests/unit`, and `make test-local` maps to
-`pytest --integration --moodle-env local -m integration -n auto` (see the
+`pytest --integration --moodle-env local -m integration -n auto --dist loadfile` (see the
 `Makefile`). Integration runs use `pytest-xdist` (`-n auto`) to parallelize
 across worker processes.
 
@@ -189,14 +179,12 @@ two shared, session-scoped fixtures (consolidated in
   `create_temporary_course(session, base_url, sesskey, *, prefix, **kwargs) -> dict`.
   It builds a highly-unique `shortname`/`fullname` from `prefix` (plus a random
   suffix), defaults `categoryid=1` and `numsections=1`, creates the course
-  **serialized across `pytest-xdist` workers** (see below), and calls
-  `pytest.skip(...)` with a clear reason instead of raising if creation fails.
+  **serialized across `pytest-xdist` workers** (see below) and reports
+  creation failures as test setup errors.
   Any extra keyword arguments are forwarded to the underlying `create_course()`.
 - **`course_creation_lock`** — exposes the same cross-process lock as a
   context-manager factory for the rare test that must call `create_course()`
-  directly (for example, a regression test that needs a genuine failure to
-  fail the test rather than skip it) while still cooperating with the
-  serialization used everywhere else.
+  directly while cooperating with the serialization used everywhere else.
 
 #### Why course creation is serialized
 
@@ -215,9 +203,8 @@ unaffected.
 > **New integration test modules that need a temporary course MUST use the
 > shared `create_temporary_course` factory** rather than calling
 > `create_course()` directly. This keeps creation serialized (avoiding the
-> `mdl_context` race), keeps course names unique across workers, and preserves
-> the "skip, don't crash" behavior on setup failure. Do not reintroduce a
-> per-file course-creation fixture.
+> `mdl_context` race) and keeps course names unique across workers. Setup
+> errors fail the run so missing prerequisites remain visible.
 
 ### HTML-Fixture Regression Tests
 
@@ -234,12 +221,44 @@ against a live server.
 
 ### CI Expectations
 
-GitHub Actions (`.github/workflows/ci.yml`) runs the unit layer on every
-supported Python version and the integration layer against a small matrix of
-representative Python/Moodle combinations. To keep a single source of truth,
-the authoritative Python and Moodle version numbers live in the **Testing**
-section of the project [README](https://github.com/erseco/python-moodle#testing)
-rather than being duplicated here.
+GitHub Actions runs unit tests across all supported Python versions. The
+[compatibility table](https://github.com/erseco/python-moodle#compatibility)
+and integration matrix come from `scripts/compatibility.py`. After changing
+the targets, run `python scripts/compatibility.py --write`. The lint job checks
+for drift. Weekly runs, manual runs and PRs changing the workflow, Compose
+file or matrix include the legacy and development images.
+
+The CI suite creates a short-lived, restricted REST service on a disposable
+localhost Moodle for the enrolment, group, cohort and reporting tests. It
+removes the service and token on exit. Local runs skip those two tests
+unless the temporary service has been prepared. Keep this fixture off shared
+Moodle sites.
+
+### Reproduce the README examples and measurements
+
+Run `make test-unit` to validate the CLI examples offline. Regenerate the
+terminal recording with `bash scripts/demo.sh` using asciinema, agg, jq and
+DejaVu Sans Mono. Both examples use `--dry-run`.
+
+Run `python benchmarks/upload.py --size-mib 100 --repeat 5` on Linux to
+measure local encoding and memory. Record the OS, interpreter and dependency
+versions with the results. Use a separate real-site test for network timings.
+
+### Check for gaps in enrolment and reporting tests
+
+For an optional local check, use a Python 3.12 development environment.
+The mutation test changes individual expressions in a copy under
+`build/mutants` and checks whether the selected offline tests catch them.
+
+```bash
+python -m pip install "mutmut==3.10.0"
+mutmut run --max-children 3
+mutmut results
+```
+
+The configuration targets `enrolments.py` and `reports.py` only. Inspect
+surviving changes with `mutmut show <mutant-name>`. Prioritise changes to
+the scope of a report, returned fields, enrolment status and date handling.
 
 ### Writing Tests
 

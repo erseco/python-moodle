@@ -10,7 +10,6 @@ All code and comments must be in English.
 
 import json
 import logging
-import mimetypes
 import re
 import time
 from pathlib import Path
@@ -21,7 +20,7 @@ import requests
 from py_moodle.module import MoodleModuleError
 
 from .config import DEFAULT_LARGE_UPLOAD_TIMEOUT, DEFAULT_REQUEST_TIMEOUT
-from .upload import ProgressTracker
+from .upload import MoodleUploadError, post_multipart
 
 logger = logging.getLogger("py_moodle.draftfile")
 
@@ -168,25 +167,6 @@ def upload_file_to_draft_area(
 
     upload_url = f"{base_url}/repository/repository_ajax.php?action=upload"
 
-    # Instead of opening the file directly, use ProgressTracker
-    progress_tracker = ProgressTracker(file_path, progress_callback)
-
-    files = {
-        "repo_upload_file": (
-            path.name,
-            progress_tracker,  # Use our tracking object
-            mimetypes.guess_type(path.name)[0] or "application/octet-stream",
-        )
-    }
-
-    # with open(path, "rb") as f:
-    #     files = {
-    #         "repo_upload_file": (
-    #             path.name,
-    #             f,
-    #             mimetypes.guess_type(path.name)[0] or "application/octet-stream",
-    #         )
-    #     }
     try:
         repo_id = detect_upload_repo(session, base_url, course_id)
 
@@ -205,16 +185,24 @@ def upload_file_to_draft_area(
         "savepath": savepath,
     }
 
-    response = session.post(upload_url, data=payload, files=files, timeout=timeout)
-
     try:
-        response.raise_for_status()
-        data = response.json()
+        data = post_multipart(
+            session,
+            upload_url,
+            path=path,
+            file_field="repo_upload_file",
+            fields=payload,
+            timeout=timeout,
+            progress_callback=progress_callback,
+        )
 
         # Check for Moodle's internal error format
         if isinstance(data, dict) and "error" in data and data["error"]:
+            error = str(data["error"])
+            if sesskey:
+                error = error.replace(sesskey, "[redacted]")
             raise MoodleDraftFileError(
-                f"Moodle returned an error on file upload: {data['error']}"
+                f"Moodle returned an error on file upload: {error[:300]}"
             )
 
         # Case 1: File already existed and was renamed by Moodle
@@ -236,11 +224,13 @@ def upload_file_to_draft_area(
 
         # If we reach here, the response format is unexpected.
         raise MoodleDraftFileError(
-            f"Unexpected response format from Moodle upload endpoint: {data!r}"
+            "Unexpected response format from Moodle upload endpoint."
         )
 
-    except (requests.RequestException, json.JSONDecodeError) as e:
-        raise MoodleDraftFileError(f"Failed to upload file to draft area: {e}")
+    except (MoodleUploadError, ValueError, TypeError) as exc:
+        raise MoodleDraftFileError(
+            f"Failed to upload file to draft area: {exc}"
+        ) from exc
 
 
 def list_draft_files(
@@ -251,8 +241,9 @@ def list_draft_files(
     """
     url = f"{base_url}/repository/draftfiles_ajax.php"
     params = {"itemid": draft_itemid, "action": "list", "sesskey": sesskey}
-    resp = session.get(url, params=params)
     try:
+        resp = session.get(url, params=params, timeout=DEFAULT_REQUEST_TIMEOUT)
+        resp.raise_for_status()
         data = resp.json()
 
         # Moodle can return 'false' if the itemid is invalid or empty
@@ -261,8 +252,8 @@ def list_draft_files(
 
         # The list of files is under the key 'list', not 'files'.
         return data.get("list", [])
-    except (json.JSONDecodeError, KeyError) as e:
-        raise MoodleDraftFileError(f"Failed to list draft files: {e}")
+    except (requests.RequestException, json.JSONDecodeError, KeyError) as exc:
+        raise MoodleDraftFileError("Failed to list draft files.") from exc
 
 
 __all__ = [
