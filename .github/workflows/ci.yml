@@ -138,11 +138,19 @@ jobs:
 
       - name: Run tests
         run: |
-          set -uo pipefail
+          set -euo pipefail
           max_attempts=3
+          export PY_MOODLE_TEST_SERVICE="$RUNNER_TEMP/py-moodle-rest.json"
+          service_fixture() {
+            docker compose exec -T -e PY_MOODLE_DISPOSABLE=1 -e "PY_MOODLE_CLEANUP=$1" moodle php < tests/fixtures/prepare_test_service.php
+          }
+          trap 'rm -f "$PY_MOODLE_TEST_SERVICE"; service_fixture 1' EXIT
 
           for attempt in $(seq 1 "$max_attempts"); do
             echo "Moodle integration attempt ${attempt}/${max_attempts}"
+            service_fixture 0
+            docker compose cp moodle:/tmp/py-moodle-rest.json "$PY_MOODLE_TEST_SERVICE"
+            chmod 600 "$PY_MOODLE_TEST_SERVICE"
             log_file="$(mktemp)"
 
             set +e
@@ -177,6 +185,8 @@ jobs:
 
             echo "Known Moodle database race detected. Resetting Moodle before retry..."
             rm -f "$log_file"
+            rm -f "$PY_MOODLE_TEST_SERVICE"
+            service_fixture 1
             docker compose down -v
             POSTGRES_DOCKER_IMAGE="${{ matrix.postgres-image }}" MOODLE_DOCKER_IMAGE="${{ matrix.moodle-image }}" make upd
           done
