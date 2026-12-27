@@ -15,8 +15,14 @@ import requests
 from bs4 import BeautifulSoup
 
 from py_moodle.compat import get_session_compatibility
-from py_moodle.config import DEFAULT_SCRAPE_TIMEOUT
-from py_moodle.course import MoodleCourseError, get_course_with_sections_and_modules
+from py_moodle.config import DEFAULT_REQUEST_TIMEOUT, DEFAULT_SCRAPE_TIMEOUT
+from py_moodle.course import (
+    _READ_DELAYS,
+    MoodleCourseError,
+    _redirect_id,
+    get_course_with_sections_and_modules,
+)
+from py_moodle.http import MoodleHttpError, request_form_post, request_html_get
 
 # --- Cache for module IDs ---
 # The key will be (base_url, course_id), the value will be a dict {name: id}
@@ -132,10 +138,9 @@ def _load_modedit_form_data(
     compatibility = get_session_compatibility(session)
 
     try:
-        resp = session.get(url)
-        resp.raise_for_status()
+        resp = request_html_get(session, url)
         soup = BeautifulSoup(resp.text, "lxml")
-    except requests.RequestException as e:
+    except MoodleHttpError as e:
         raise MoodleModuleError(
             f"Failed to load module form while {action_description}: {e}"
         )
@@ -187,7 +192,7 @@ def add_generic_module(
     # 1. Get initial state to find section position and existing modules
     try:
         course_data = get_course_with_sections_and_modules(
-            session, base_url, sesskey, course_id, token=token
+            session, base_url, sesskey, course_id, token=token, include_details=False
         )
         target_section = next(
             (s for s in course_data["sections"] if int(s.get("id")) == int(section_id)),
@@ -225,9 +230,17 @@ def add_generic_module(
     headers = {"Content-Type": "application/x-www-form-urlencoded"}
     # ``doseq=True`` preserves repeated values for multi-select fields.
     encoded_payload = urllib.parse.urlencode(full_payload, doseq=True)
-    resp = session.post(
-        url, data=encoded_payload, headers=headers, allow_redirects=False
-    )
+    try:
+        resp = request_form_post(
+            session,
+            url,
+            data=encoded_payload,
+            headers=headers,
+            allow_redirects=False,
+            raise_for_status=False,
+        )
+    except MoodleHttpError as exc:
+        raise MoodleModuleError(f"Failed to submit module form: {exc}") from exc
 
     # A clear success is a redirect (302 or 303) to the course page.
     if resp.status_code not in [302, 303]:
@@ -241,29 +254,49 @@ def add_generic_module(
             f"Failed to create module. Status: {resp.status_code}. Moodle returned the edit form instead of redirecting, so the activity may not have been created correctly."
         )
 
-    # 5. Get final state and determine the new cmid
-    time.sleep(1)  # Give Moodle a moment to process the change
-    try:
-        course_data_after = get_course_with_sections_and_modules(
-            session, base_url, sesskey, course_id, token=token
-        )
-        target_section_after = next(
-            (
-                s
-                for s in course_data_after["sections"]
-                if int(s.get("id")) == int(section_id)
-            ),
-            None,
-        )
-        after_cmids = {int(m["id"]) for m in target_section_after.get("modules", [])}
-    except MoodleCourseError as e:
-        raise MoodleModuleError(f"Failed to get final section state: {e}")
+    # A "save and display" redirect may already identify the new module.
+    cmid = _redirect_id(
+        base_url,
+        getattr(resp, "headers", {}).get("Location", ""),
+        f"mod/{module_name}/view.php",
+    )
+    if cmid and cmid not in before_cmids:
+        return cmid
 
-    new_cmids = after_cmids - before_cmids
-    if len(new_cmids) == 1:
-        return new_cmids.pop()
+    # "Save and return" points to the course, not the module. Verify the
+    # section immediately and retry only the read if the change is not visible.
+    for delay in _READ_DELAYS:
+        if delay:
+            time.sleep(delay)
+        try:
+            after = get_course_with_sections_and_modules(
+                session,
+                base_url,
+                sesskey,
+                course_id,
+                token=token,
+                include_details=False,
+            )
+        except MoodleCourseError as e:
+            raise MoodleModuleError(f"Failed to get final section state: {e}") from e
+        section = next(
+            (s for s in after["sections"] if str(s.get("id")) == str(section_id)), None
+        )
+        if section is None:
+            continue
+        new_cmids = {
+            int(m["id"])
+            for m in section.get("modules", [])
+            if m.get("modname", module_name) == module_name
+        } - before_cmids
+        if len(new_cmids) == 1:
+            return new_cmids.pop()
+        if len(new_cmids) > 1:
+            break
 
-    raise MoodleModuleError("Could not determine new module ID after creation.")
+    raise MoodleModuleError(
+        "Could not determine new module ID after creation. Check Moodle before creating it again."
+    )
 
 
 def update_generic_module(
@@ -292,7 +325,9 @@ def update_generic_module(
     post_url = f"{base_url}/course/modedit.php"
 
     # 4. POST the modified form data back to the same URL
-    resp = session.post(post_url, data=form_data, allow_redirects=False)
+    resp = session.post(
+        post_url, data=form_data, allow_redirects=False, timeout=DEFAULT_REQUEST_TIMEOUT
+    )
 
     if resp.status_code in [302, 303]:
         return True
@@ -340,7 +375,9 @@ def delete_module(
         }
     ]
     headers = {"Content-Type": "application/json"}
-    resp = session.post(url, headers=headers, data=json.dumps(payload))
+    resp = session.post(
+        url, headers=headers, data=json.dumps(payload), timeout=DEFAULT_REQUEST_TIMEOUT
+    )
 
     if resp.status_code != 200:
         raise MoodleModuleError(
@@ -394,7 +431,7 @@ def get_module_info(
             "moodlewsrestformat": "json",
             "cmid": cmid,
         }
-        r = session.get(rest_url, params=params)
+        r = session.get(rest_url, params=params, timeout=DEFAULT_REQUEST_TIMEOUT)
         if r.status_code == 200:
             data = r.json()
             # If the response contains an errorcode field, Moodle returned an error
@@ -430,6 +467,7 @@ def get_module_info(
         ajax_url,
         headers={"Content-Type": "application/json"},
         data=json.dumps(payload),
+        timeout=DEFAULT_REQUEST_TIMEOUT,
     )
     if r.status_code != 200:
         raise MoodleModuleError(
@@ -467,8 +505,7 @@ def get_module_context_id(session: requests.Session, base_url: str, cmid: int) -
     """
     edit_page_url = f"{base_url}/course/modedit.php?update={cmid}"
     try:
-        resp = session.get(edit_page_url)
-        resp.raise_for_status()
+        resp = request_html_get(session, edit_page_url)
         # Search for "contextid":12345 in the page's inline JavaScript
         match = re.search(r'["\']contextid["\']\s*:\s*(\d+)', resp.text)
         if match:
@@ -482,7 +519,7 @@ def get_module_context_id(session: requests.Session, base_url: str, cmid: int) -
         raise MoodleModuleError(
             f"Could not find context ID for module {cmid} on its edit page."
         )
-    except requests.RequestException as e:
+    except MoodleHttpError as e:
         raise MoodleModuleError(
             f"Failed to fetch module edit page to get context ID: {e}"
         )
@@ -513,7 +550,7 @@ def _maybe_add_intro(
         "moodlewsrestformat": "json",
         "courseids[0]": course_id,
     }
-    r = session.get(rest_url, params=params)
+    r = session.get(rest_url, params=params, timeout=DEFAULT_REQUEST_TIMEOUT)
     if r.status_code != 200:
         return
     items = r.json()
@@ -625,7 +662,12 @@ def get_module_types(
     headers = {"Content-Type": "application/json"}
 
     try:
-        resp = session.post(url, headers=headers, data=json.dumps(payload))
+        resp = session.post(
+            url,
+            headers=headers,
+            data=json.dumps(payload),
+            timeout=DEFAULT_REQUEST_TIMEOUT,
+        )
         resp.raise_for_status()
         result = resp.json()
 
@@ -720,6 +762,7 @@ def rename_module_name(
             ajax_url,
             headers={"Content-Type": "application/json"},
             data=json.dumps(payload),
+            timeout=DEFAULT_REQUEST_TIMEOUT,
         )
         resp.raise_for_status()
         result = resp.json()

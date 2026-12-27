@@ -324,10 +324,12 @@ def test_get_console_no_color_disables_ansi_even_when_forced():
     assert "Hello" in buffer.getvalue()
 
 
-def test_get_console_without_no_color_allows_color_when_forced():
+def test_get_console_without_no_color_allows_color_when_forced(monkeypatch):
     """Sanity check: absent --no-color, a terminal-like console can render color."""
     from rich.console import Console
 
+    monkeypatch.delenv("NO_COLOR", raising=False)
+    monkeypatch.setenv("TERM", "xterm-256color")
     forced = Console(force_terminal=True)
     buffer = io.StringIO()
     forced.file = buffer

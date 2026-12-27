@@ -35,7 +35,7 @@ class _FakeSession:
         self.get_calls: list[str] = []
         self.post_calls: list[dict[str, object]] = []
 
-    def get(self, url: str):
+    def get(self, url: str, **kwargs):
         """Return a fixed add-form HTML page."""
         self.get_calls.append(url)
         return _FakeResponse(
@@ -59,7 +59,7 @@ class _FakeSession:
             """,
         )
 
-    def post(self, url: str, data=None, headers=None, allow_redirects=False):
+    def post(self, url: str, data=None, headers=None, allow_redirects=False, **kwargs):
         """Record the outgoing POST request."""
         self.post_calls.append(
             {
@@ -163,3 +163,88 @@ def test_add_generic_module_rejects_non_redirect_responses(monkeypatch, status_c
             section_id=10,
             specific_payload={"name": "Essay 1"},
         )
+
+
+def _module_states(monkeypatch, location, states):
+    """Prepare a single module submission and a sequence of verification reads."""
+    response = _FakeResponse(303)
+    response.headers = {"Location": location}
+    session = _FakeSession(response)
+    reads = iter(states)
+
+    def get_state(*args, **kwargs):
+        assert kwargs["include_details"] is False
+        return {
+            "sections": [
+                {
+                    "id": 10,
+                    "section": 1,
+                    "modules": [{"id": i, "modname": "assign"} for i in next(reads)],
+                }
+            ]
+        }
+
+    monkeypatch.setattr(
+        "py_moodle.module.get_course_with_sections_and_modules", get_state
+    )
+    return session
+
+
+def test_module_redirect_does_not_read_again(monkeypatch):
+    session = _module_states(monkeypatch, "/mod/assign/view.php?id=29", [[]])
+    monkeypatch.setattr(
+        "py_moodle.module.time.sleep", lambda _: pytest.fail("unconditional delay")
+    )
+    assert (
+        add_generic_module(
+            session,
+            "https://moodle.example.test",
+            "k",
+            "assign",
+            1,
+            10,
+            {},
+            module_id=3,
+        )
+        == 29
+    )
+    assert len(session.post_calls) == 1
+
+
+def test_module_visibility_is_polled_only_after_stale_read(monkeypatch):
+    session = _module_states(monkeypatch, "/course/view.php?id=1", [[], [], [29]])
+    delays = []
+    monkeypatch.setattr("py_moodle.module.time.sleep", delays.append)
+    assert (
+        add_generic_module(
+            session,
+            "https://moodle.example.test",
+            "k",
+            "assign",
+            1,
+            10,
+            {},
+            module_id=3,
+        )
+        == 29
+    )
+    assert len(delays) == 1
+    assert len(session.post_calls) == 1
+
+
+@pytest.mark.parametrize("states", [[[], [29, 30]], [[], [], [], [], []]])
+def test_ambiguous_or_missing_module_id_never_repeats_submission(monkeypatch, states):
+    session = _module_states(monkeypatch, "/course/view.php?id=1", states)
+    monkeypatch.setattr("py_moodle.module.time.sleep", lambda _: None)
+    with pytest.raises(MoodleModuleError, match="Could not determine"):
+        add_generic_module(
+            session,
+            "https://moodle.example.test",
+            "k",
+            "assign",
+            1,
+            10,
+            {},
+            module_id=3,
+        )
+    assert len(session.post_calls) == 1

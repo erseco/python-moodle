@@ -74,4 +74,4 @@ def test_repo_id_fallback_logs_warning_not_print(monkeypatch, tmp_path, caplog, 
 
     # The fallback repo_id of 5 must still be used in the outgoing payload.
     _, kwargs = session.post_calls[0]
-    assert kwargs["data"]["repo_id"] == "5"
+    assert kwargs["data"].fields["repo_id"] == "5"

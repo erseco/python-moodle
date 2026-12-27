@@ -13,6 +13,8 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
+from .config import DEFAULT_REQUEST_TIMEOUT
+
 
 class MoodleCategoryError(Exception):
     """Exception raised for errors in category operations."""
@@ -43,7 +45,7 @@ def list_categories(
         "wsfunction": "core_course_get_categories",
         "moodlewsrestformat": "json",
     }
-    resp = session.post(url, params=params)
+    resp = session.post(url, params=params, timeout=DEFAULT_REQUEST_TIMEOUT)
     if resp.status_code != 200:
         raise MoodleCategoryError(
             f"Failed to list categories via webservice. Status: {resp.status_code}"
@@ -83,7 +85,7 @@ def get_category(
         "criteria[0][value]": str(categoryid),
     }
 
-    resp = session.post(url, params=params)
+    resp = session.post(url, params=params, timeout=DEFAULT_REQUEST_TIMEOUT)
     if resp.status_code != 200:
         raise MoodleCategoryError(
             f"Failed to get category via webservice. Status: {resp.status_code}"
@@ -132,7 +134,7 @@ def create_category_form(
     # Step 1: GET the form page to retrieve dynamic parameters like the itemid for the editor.
     edit_url = f"{base_url}/course/editcategory.php?parent={parent}"
     try:
-        get_resp = session.get(edit_url)
+        get_resp = session.get(edit_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         get_resp.raise_for_status()
         form_html = get_resp.text
     except requests.RequestException as e:
@@ -169,7 +171,9 @@ def create_category_form(
     }
 
     # Step 4: POST the data and check for a redirect.
-    resp = session.post(post_url, data=payload, allow_redirects=False)
+    resp = session.post(
+        post_url, data=payload, allow_redirects=False, timeout=DEFAULT_REQUEST_TIMEOUT
+    )
 
     if resp.status_code == 303 and "Location" in resp.headers:
         location = resp.headers["Location"]
@@ -218,7 +222,7 @@ def delete_category_form(
     # The URL is derived from the 'Referer' in the HAR file.
     confirm_get_url = f"{base_url}/course/management.php?categoryid={categoryid}&action=deletecategory&sesskey={sesskey}"
     try:
-        get_resp = session.get(confirm_get_url)
+        get_resp = session.get(confirm_get_url, timeout=DEFAULT_REQUEST_TIMEOUT)
         get_resp.raise_for_status()
         confirm_html = get_resp.text
     except requests.RequestException as e:
@@ -248,7 +252,9 @@ def delete_category_form(
 
     # Step 4: POST the form and check for success.
     # The HAR shows a 200 OK with a success message, not a 303 redirect.
-    resp = session.post(post_url, data=payload, allow_redirects=False)
+    resp = session.post(
+        post_url, data=payload, allow_redirects=False, timeout=DEFAULT_REQUEST_TIMEOUT
+    )
 
     # A 200 OK with the success message is the new success indicator.
     # We keep the 303 check for backward compatibility or alternative Moodle configurations.
@@ -303,6 +309,7 @@ def create_category(
                 "categories[0][name]": name,
                 "categories[0][parent]": parent,
             },
+            timeout=DEFAULT_REQUEST_TIMEOUT,
         ).json()[0]
     raise ValueError("Either sesskey or token must be provided to create a category.")
 
@@ -340,6 +347,7 @@ def delete_category(
                 "moodlewsrestformat": "json",
                 "categories[0][id]": categoryid,
             },
+            timeout=DEFAULT_REQUEST_TIMEOUT,
         )
         return resp.status_code == 200 and "exception" not in resp.text
     raise ValueError("Either sesskey or token must be provided to delete a category.")
