@@ -34,7 +34,7 @@ def targets(extended=False):
             "postgres-image": f"postgres:{postgres}-alpine",
             "run-examples": version.startswith("5.3."),
             "track": track,
-            "frequency": "Weekly / manual" if weekly else "Every PR",
+            "frequency": "Weekly / manual / matrix changes" if weekly else "Every PR",
         }
 
 
@@ -58,6 +58,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Update the README table")
     parser.add_argument("--check", action="store_true", help="Check README consistency")
+    parser.add_argument(
+        "--extended", action="store_true", help="Include all Moodle images"
+    )
     args = parser.parse_args()
     if args.write or args.check:
         original = README.read_text(encoding="utf-8")
@@ -69,7 +72,7 @@ if __name__ == "__main__":
         elif updated != original:
             raise SystemExit("Run python scripts/compatibility.py --write")
     else:
-        extended = os.environ.get("GITHUB_EVENT_NAME") in {
+        extended = args.extended or os.environ.get("GITHUB_EVENT_NAME") in {
             "schedule",
             "workflow_dispatch",
         }

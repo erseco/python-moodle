@@ -1,78 +1,45 @@
 # Configuration
 
-python-moodle uses environment variables for configuration, typically stored in a `.env` file.
+Create a private `.env` in the directory where you run the CLI. Replace
+these examples with your own staging site and test account. Keep the file
+out of version control.
 
-## Setting Up Credentials
-
-1. **Copy the example file:**
-   ```bash
-   cp .env.example .env
-   ```
-
-2. **Edit the `.env` file:** Replace `PROD` with the environment name you want to configure (`LOCAL`, `STAGING`, etc.).
-   ```env
-   # Production environment
-   MOODLE_PROD_URL=https://sandbox.moodledemo.net
-
-   # Your Moodle credentials
-   MOODLE_PROD_USERNAME=admin
-   MOODLE_PROD_PASSWORD=sandbox24
-
-   # Optional: for SSO/CAS authentication
-   # MOODLE_PROD_CAS_URL=https://cas.myuni.edu/cas
-   # Optional: predefined webservice token (required for CAS)
-   # MOODLE_PROD_WS_TOKEN=your_webservice_token
-   ```
-
-!!! danger "Security Warning"
-    The `.env` file contains sensitive credentials. Never commit it to version control or share it publicly.
-
-## Configuration Options
-
-| Variable Pattern | Description | Required |
-|------------------|-------------|----------|
-| `MOODLE_<ENV>_URL` | Base URL of the `<ENV>` Moodle instance | ✅ Yes |
-| `MOODLE_<ENV>_USERNAME` | Username for the `<ENV>` instance | ✅ Yes |
-| `MOODLE_<ENV>_PASSWORD` | Password for the `<ENV>` instance | ✅ Yes |
-| `MOODLE_<ENV>_CAS_URL` | CAS server URL for SSO | ❌ Optional |
-| `MOODLE_<ENV>_WS_TOKEN` | Predefined webservice token (required for CAS) | ❌ Optional |
-
-## Selecting the Environment
-
-Choose which environment configuration to use with the `--env` option or by setting `MOODLE_ENV`.
-
-```bash
-MOODLE_ENV=prod python-moodle courses list
-# or
-python-moodle --env prod courses list
+```dotenv
+MOODLE_STAGING_URL=https://moodle.example.org
+MOODLE_STAGING_USERNAME=replace-with-test-username
+MOODLE_STAGING_PASSWORD=replace-with-test-password
+# MOODLE_STAGING_CAS_URL=https://login.example.org/cas
+# MOODLE_STAGING_WS_TOKEN=replace-with-authorised-token
 ```
 
-If omitted, the environment defaults to `local`.
+The CLI reads `.env` automatically. In Python scripts, call
+`load_dotenv(".env")` from `dotenv` before loading the profile, or supply
+the variables through your shell or CI environment.
 
-## Testing Your Configuration
-
-Verify your credentials work:
+## Choose a profile
 
 ```bash
-python-moodle courses list
+python-moodle --env staging doctor run
+MOODLE_ENV=staging python-moodle courses list
 ```
 
-If configured correctly, you should see a list of available courses.
+An explicit `--env` takes precedence over `MOODLE_ENV`. The default profile
+is `local`. Each profile uses its own `MOODLE_<ENV>_` prefix.
 
-## Troubleshooting
+## Web login and REST permissions
 
-### Common Issues
+| Setting | When to use it |
+| --- | --- |
+| `URL`, `USERNAME`, `PASSWORD` | Required for every profile. Use the Moodle base URL, including any installation subdirectory. |
+| `CAS_URL` | Set this for a compatible CAS form login. Supply the CAS base URL without the final `/login`. |
+| `WS_TOKEN` | Supply a token issued for the Moodle external service your workflow needs. |
 
-**Invalid credentials error:**
-- Double-check your username and password
-- Ensure the `MOODLE_<ENV>_URL` is correct and accessible
-- Try logging in through the web interface first
+A successful CAS login establishes a web session. It does not grant REST
+permissions. The client uses a configured token first and otherwise tries
+to obtain a mobile service token. If the site denies that request, operations
+using forms or session AJAX can still work. For example, `courses list` can
+use AJAX, while `users list` requires REST access.
 
-**SSL/TLS errors:**
-- Some development instances use self-signed certificates
-- For testing only, you might need to disable SSL verification
-
-**CAS authentication not working:**
-- Ensure `MOODLE_<ENV>_CAS_URL` points to your institution's CAS server
-- Check that your credentials work through the CAS web interface
-- Verify that `MOODLE_<ENV>_WS_TOKEN` is set when CAS is enabled
+For interactive MFA or custom sign-in screens, check with your Moodle
+administrator which automated login methods the site allows. See
+[diagnostics](../recipes.md#diagnosing-a-broken-environment) for common checks.

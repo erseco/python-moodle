@@ -23,6 +23,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          # Compare the PR merge commit with its base for matrix changes.
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -40,7 +43,12 @@ jobs:
         id: targets
         run: |
           python scripts/compatibility.py --check
-          echo "matrix=$(python scripts/compatibility.py)" >> "$GITHUB_OUTPUT"
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]] &&
+            ! git diff --quiet HEAD^1 HEAD -- scripts/compatibility.py .github/workflows/ci.yml docker-compose.yml; then
+            args+=(--extended)
+          fi
+          echo "matrix=$(python scripts/compatibility.py "${args[@]}")" >> "$GITHUB_OUTPUT"
 
   docs:
     runs-on: ubuntu-latest

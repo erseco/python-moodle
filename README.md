@@ -1,337 +1,192 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/erseco/python-moodle/main/docs/images/py-moodle-icon.png" alt="python-moodle logo" width="128">
+  <img src="https://raw.githubusercontent.com/erseco/python-moodle/main/docs/images/py-moodle-icon.png" alt="python-moodle" width="104">
 </p>
 
 # python-moodle
 
-[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/erseco/python-moodle/blob/main/LICENSE)
-[![Python Version](https://img.shields.io/badge/python-3.9%20to%203.15-blue.svg)](https://www.python.org/downloads/)
+**Create a Moodle course once. Run the same setup for every class.**
+
+Use 55 CLI commands or the Python library to provision courses, publish SCORM
+packages and export learner progress. Sign in with Moodle or CAS. You can run it from your
+laptop or CI without shell access to the Moodle server or a custom plugin.
+
+[![PyPI](https://img.shields.io/pypi/v/python-moodle)](https://pypi.org/project/python-moodle/)
+[![Downloads](https://img.shields.io/pypi/dm/python-moodle)](https://pypi.org/project/python-moodle/)
 [![CI](https://github.com/erseco/python-moodle/actions/workflows/ci.yml/badge.svg)](https://github.com/erseco/python-moodle/actions/workflows/ci.yml)
-[![PyPI downloads](https://img.shields.io/pypi/dm/python-moodle)](https://pypi.org/project/python-moodle/)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![GitHub repository](https://img.shields.io/badge/github-repository-blue)](https://github.com/erseco/python-moodle)
+[![Python](https://img.shields.io/badge/Python-3.9%E2%80%933.15-3776ab)](#compatibility)
+[![Moodle](https://img.shields.io/badge/Moodle-4.5%20%7C%205.1%20%7C%205.2%20%7C%205.3-f98012)](#compatibility)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/erseco/python-moodle/blob/main/LICENSE)
 
-> **Python CLI and library for automating Moodle through real web sessions, with CAS/SSO support and no custom plugins required.**
+[Documentation](https://erseco.github.io/python-moodle/) · [CLI reference](https://erseco.github.io/python-moodle/cli/) · [Recipes](https://erseco.github.io/python-moodle/recipes/) · [Roadmap](https://github.com/erseco/python-moodle/blob/main/docs/roadmap-plan.md)
 
-## Why python-moodle?
-
-- **No API token required** — works with standard Moodle login and CAS/SSO
-- **Works with web sessions** — simulates a real user browser session, no Moodle plugins needed
-- **CLI for admins** and **library for automation scripts**
-- **Handles courses, sections, labels, folders, assignments and SCORM** out of the box
-- **Tested against Moodle 4.x and 5.x** with unit tests on Python 3.9–3.15
-
-### python-moodle vs. Moodle webservice wrappers
-
-| Capability                    | python-moodle | Moodle webservice wrappers |
-| ----------------------------- | :-----------: | :------------------------: |
-| No custom plugin required     | ✅ Yes        | Usually yes/no             |
-| Works with real web sessions  | ✅ Yes        | ❌ No                      |
-| CAS/SSO support               | ✅ Yes        | Usually limited            |
-| CLI included                  | ✅ Yes        | Often no                   |
-| SCORM/course admin workflows  | ✅ Yes        | Varies                     |
-
----
-
-## 3-Minute Quickstart
+## Try it without a server
 
 ```bash
-pip install python-moodle
-cp .env.example .env
-# Edit .env with your Moodle URL and credentials
-python-moodle courses list
+python -m pip install python-moodle
+python-moodle courses create --fullname "Introduction to Python" --shortname py101 --dry-run --output json
 ```
 
-### Typical automation tasks
+The preview makes no network requests. `py-moodle` is an alias for `python-moodle`.
+This README tracks the development branch. To try commands ahead of the
+[latest release](https://github.com/erseco/python-moodle/releases/latest), run
+`python -m pip install -e .` in your checkout.
 
-| Task                          | Command / Use case                            |
-| ----------------------------- | --------------------------------------------- |
-| Bulk course creation          | `python-moodle courses create`                    |
-| SCORM upload pipelines        | `python-moodle modules add scorm`                 |
-| Content migration             | Script with `list_courses` + `create_course`  |
-| Moodle smoke tests in CI      | `pytest` + `MoodleSession` fixture            |
-| Admin scripting across instances | `--env` flag with multiple `.env` profiles |
+![Previewing a new course and an enrolment in the terminal](https://raw.githubusercontent.com/erseco/python-moodle/main/docs/images/demo.gif)
 
----
+## Connect to Moodle
 
-`python-moodle` allows you to automate tedious Moodle tasks—like creating courses, uploading content, and managing modules—directly from your terminal or in your Python scripts. It works by simulating a real user's web session, so it doesn't require API tokens or special Moodle plugins.
+Create a private `.env` in your working directory. Use a test site first.
+Keep credentials and exported learner data out of version control.
 
----
-
-## Features
-
--   **Manage Moodle entities**: Courses, sections, users, and modules from the command line.
--   **Rich module support**: Includes built-in support for Folders, Labels, Assignments, and SCORM packages.
--   **Session-based**: Works with standard Moodle web sessions, avoiding the need for web service tokens.
--   **Authentication**: Supports standard Moodle login and SSO/CAS authentication.
--   **Dual Use**: Can be used as a powerful CLI or imported as a library into your own Python projects.
--   **High-level `MoodleClient` facade**: A discoverable, object-oriented API (`moodle.courses.list()`, `moodle.scorm.add(...)`) over the function-based library, plus opt-in typed domain models (`Course`, `User`, `Folder`, ...) for IDE autocompletion.
--   **Diagnostics**: `python-moodle doctor run` checks base URL reachability, login, sesskey/webservice token availability, and more in one command.
--   **Idempotent automation**: `courses ensure` creates a course only if it doesn't already exist, safe to run repeatedly in CI/onboarding scripts.
--   **Safe previews**: `--dry-run` on `courses create`, `courses delete`, and `modules add scorm` shows the planned action without touching Moodle.
--   **Scripting-friendly output**: `--output table|json|yaml|csv`, plus `--quiet`, `--no-color`, `--verbose`, and `--debug` (with automatic secret redaction) for CI pipelines and shell automation.
--   **Extensible**: Designed to be easily extended with new modules and commands. See `AGENTS.md`.
--   **English-only codebase**: For clear, global collaboration.
-
----
-
-## Moodle Compatibility
-
-`python-moodle` interacts with Moodle through authenticated web sessions, HTML forms, and page parsing. To make those flows more resilient across Moodle releases, the library now centralizes version-sensitive logic in `py_moodle.compat`.
-
--   **Version detection** happens during login/session initialization. The library first tries `core_webservice_get_site_info` when a webservice token is available, then falls back to probing the dashboard HTML (`/my/`) for Moodle release metadata.
--   **Version-aware strategies** are grouped into compatibility ranges instead of scattering selectors throughout the codebase. The current built-in strategies cover legacy Moodle 3.x layouts and modern Moodle 4.x/5.x layouts.
--   **Feature probing remains in place** when version detection is not enough. Each strategy can try multiple selectors or form patterns before failing.
--   **Fragile flows should read selectors from the compatibility layer** so future Moodle HTML changes are isolated to one module.
-
-At the moment, representative compatibility handling has been wired into login/session bootstrap, generic module form parsing, and folder page scraping. When a new Moodle release changes one of these flows, the recommended fix is to update `py_moodle.compat` and add a regression test for the new selector or workflow.
-
----
-
-## Installation
-
-You will need Python 3.9+ and `pip`. The unit test matrix covers Python 3.9–3.15.
-
-### Install from PyPI (Recommended)
+```dotenv
+MOODLE_ENV=staging
+MOODLE_STAGING_URL=https://moodle.example.org
+MOODLE_STAGING_USERNAME=your-username
+MOODLE_STAGING_PASSWORD=your-password
+# MOODLE_STAGING_CAS_URL=https://sso.example.org/cas
+# MOODLE_STAGING_WS_TOKEN=your-service-token
+```
 
 ```bash
-pip install python-moodle
+python-moodle --env staging doctor run
+python-moodle --env staging courses list --output csv --fields id,shortname,fullname
+python-moodle --env staging sections list --course-id 42 --output json --fields id,section,name
 ```
 
-### Install from Source
+Use the **section ID** from `id`. The `section` field is its position.
+Replace the example IDs with values from your site.
 
-Clone the repository and install:
+## From a course outline to a live class
+
+Save this as `course.yml`. A section can contain a label, an empty folder, a
+single-file resource or a SCORM package.
+
+```yaml
+course:
+  shortname: py101
+  fullname: Introduction to Python
+  category: 1
+  sections:
+    - name: Getting started
+      modules:
+        - type: label
+          name: Welcome
+          html: "<p>Open the lab guide before class.</p>"
+        - type: folder
+          name: Lab guides
+```
 
 ```bash
-git clone https://github.com/erseco/python-moodle.git
-cd python-moodle
-pip install .
+python-moodle --env staging plan course.yml
+python-moodle --env staging apply course.yml
+python-moodle --env staging export 42 --output yaml
 ```
 
-### Configure your environment
+`plan` reads Moodle and reports what it would create or reuse. `apply` asks
+for confirmation, then adds missing items. It matches courses by shortname
+and modules by section, type and name. Existing content stays untouched.
+`export` writes a course outline with section names. For batches, use
+[CSV, JSON or YAML](https://github.com/erseco/python-moodle/blob/main/docs/provisioning.md).
 
-Copy the example `.env.example` file to `.env` and add your Moodle instance credentials.
+## What can I automate?
+
+| Task | CLI | Access |
+| --- | --- | --- |
+| Find, create, update or delete courses | `courses list / show / create / ensure / delete` | Web session for edits, REST or AJAX for reads |
+| Manage categories, users and site settings | `categories`, `users`, `site`, `admin` | Depends on operation and permissions |
+| Add sections and reuse named content | `sections ensure`, `modules ensure` | Web session |
+| Publish content | `modules add label / assign / scorm`, `pages`, `folders`, `resources`, `urls` | Web session, optional REST upload |
+| Enrol, suspend and unenrol | `enrolments enrol / unenrol` | Authorised REST service |
+| Create groups and cohorts, manage members | `groups`, `cohorts` | Authorised REST service |
+| Read grades and activity completion | `reports grades / completion` | REST with appropriate permissions |
+| Preview changes and provision in bulk | `plan`, `apply`, `export` | Web session, REST for enrolments |
+
+Login can request a token from Moodle's mobile service automatically. Some
+operations require an explicitly configured service. See the [function and
+capability table](https://github.com/erseco/python-moodle/blob/main/docs/enrolments.md)
+and [report permissions](https://github.com/erseco/python-moodle/blob/main/docs/reports.md).
+SCORM uploads choose REST when a token is present and AJAX otherwise.
+An ambiguous write is never replayed through another transport.
 
 ```bash
-cp .env.example .env
-# Now, edit the .env file with your credentials
+python-moodle --env staging modules add label --course-id 42 --section-id 73 --name Welcome --html "<p>Welcome!</p>"
+python-moodle --env staging modules add scorm --course-id 42 --section-id 73 --name "Lab 1" --file lab.zip --dry-run
+python-moodle --env staging enrolments enrol --course-id 42 --user-id 8 --role-id 5 --dry-run
+python-moodle --env staging reports grades --course-id 42 --user-id 8 --output csv --fields id,itemname,graderaw,grademax
 ```
 
-!!! danger
-    The `.env` file stores real credentials. Keep it out of version control and share it with no one.
-
-Your `.env` file should look like this:
-
-```env
-# Production environment credentials
-MOODLE_PROD_URL=https://your.moodle.site
-MOODLE_PROD_USERNAME=your_admin_user
-MOODLE_PROD_PASSWORD=your_super_secret_password
-# Optional: CAS SSO URL
-# MOODLE_PROD_CAS_URL=https://cas.your-institution.org/cas
-# Optional: Predefined webservice token (required for CAS)
-# MOODLE_PROD_WS_TOKEN=your_webservice_token
-```
-
-Use the `--env` flag or the `MOODLE_ENV` variable to select the environment, e.g. `python-moodle --env prod courses list`.
-
-> **Note**: For local development, you can quickly spin up a Moodle instance using the provided `docker-compose.yml`: `docker-compose up -d`.
-
-If something is not working for a given environment, run `python-moodle --env prod doctor run` to check base URL reachability, login, sesskey/webservice token availability, and a few other diagnostics in one command (see the [Recipes](https://erseco.github.io/python-moodle/recipes/#diagnosing-a-broken-environment) page for details).
-
----
-
-## CLI Usage
-
-Once installed, all functionality is available through the `python-moodle` command (or its shorter alias `py-moodle`). Every command and subcommand includes detailed help with the `-h` or `--help` flag.
-
-### Common Commands
-
-Here are a few examples of common commands:
-
-**List all available courses:**
-
-```bash
-python-moodle courses list
-```
-
-*Output:*
-
-```
-┏━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
-┃ ID ┃ Shortname          ┃ Fullname           ┃ Category ┃ Visible ┃
-┡━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
-│ 2  │ my-first-course    │ My first course    │ 1        │ 1       │
-│ 4  │ my-second-course   │ My second course   │ 1        │ 1       │
-└────┴────────────────────┴────────────────────┴──────────┴─────────┘
-```
-
-**Show the structure of a single course:**
-
-```bash
-python-moodle courses show 2
-```
-
-**Create a new course:**
-
-```bash
-python-moodle courses create --fullname "My New Automated Course" --shortname "auto-course-01"
-```
-
-**Add a label to a course section:**
-
-```bash
-python-moodle modules add label --course-id 2 --section-id 1 --name "Welcome" --intro "<h1>Welcome to the course!</h1>"
-```
-
-**Upload a SCORM package to a course:**
-
-```bash
-python-moodle modules add scorm --course-id 2 --section-id 1 --name "My SCORM Package" --path "path/to/your/scorm.zip"
-```
-
----
-
-## Library Usage (Automation Scripting)
-
-You can also import `python-moodle`'s functions into your own Python scripts to automate complex workflows. The `example_script.py` file provides a comprehensive tutorial.
-
-### Quick Example
+## Python API
 
 ```python
-from py_moodle import MoodleSession
-from py_moodle.course import list_courses
-
-# Credentials are loaded automatically from your .env file
-ms = MoodleSession.get()
-courses = list_courses(ms.session, ms.settings.url, token=ms.token)
-for course in courses:
-    print(course["id"], course["fullname"])
-```
-
-### The `MoodleClient` Facade
-
-For scripts that call more than one or two functions, `MoodleClient` collapses
-the `session`/`base_url`/`token`/`sesskey` boilerplate into a single object,
-with a discoverable `moodle.courses` / `moodle.sections` / `moodle.scorm` /
-... API:
-
-```python
+from dotenv import load_dotenv
 from py_moodle import MoodleClient
 
-with MoodleClient.from_env("prod") as moodle:
-    courses = moodle.courses.list()
-    course = moodle.courses.create(fullname="My course", shortname="my-course")
-    moodle.scorm.add(course_id=course["id"], section_id=1, path="package.zip")
+load_dotenv(".env")
+with MoodleClient.from_env("staging") as moodle:
+    for course in moodle.courses.list():
+        print(course["id"], course["shortname"])
 ```
 
-See the [Client API Reference](https://erseco.github.io/python-moodle/api/client/)
-for the full list of resource namespaces.
+For a REST upload, use `moodle.scorm.add(course_id=42, section_id=73, name="Lab 1", file_path="lab.zip")`.
+Use `moodle.scorm.add_ajax(...)` for session uploads.
+See the [Python examples](https://erseco.github.io/python-moodle/examples/).
 
-### How the Example Script Works
+## Performance
 
-The script is a self-contained demonstration that:
+A 100 MiB file used **86% less peak process memory** in the local multipart
+benchmark. File progress now advances as the HTTP client reads each block.
 
-1.  Logs into Moodle using the credentials from your `.env` file.
-2.  Creates a new, temporary course.
-3.  Populates the course with sections, labels, assignments, and a SCORM package.
-4.  Creates a folder and uploads multiple files to it.
-5.  Prints a summary of the final course structure.
-6.  **Automatically cleans up and deletes the course and all its contents.**
+| Median of five fresh processes | Buffered | Streaming |
+| --- | ---: | ---: |
+| Peak RSS | 233.57 MiB | 33.69 MiB |
+| Peak traced allocations | 212.55 MiB | 0.11 MiB |
+| Encode and drain with tracing enabled | 0.247 s | 0.386 s |
 
-### Running the Example
+Linux, CPython 3.12.16, Requests 2.34.2 and requests-toolbelt 1.0.0.
+A local sink reads 16 KiB chunks. The timed work includes memory tracing and
+excludes the network and Moodle. Streaming used less memory and took longer
+in this local test. Reproduce with `python benchmarks/upload.py --size-mib 100 --repeat 5`.
 
-Make sure you have a valid `.env` file and have installed the dependencies. Then, simply run:
+For repeated checks in one course, an explicit `ModuleBatch` reuses a single
+content read. `CourseBatch` loads the course list once per batch. These
+indexes are scoped to one session. [Usage and limitations](https://github.com/erseco/python-moodle/blob/main/docs/provisioning.md).
 
-```bash
-python example_script.py
-```
+## Compatibility
 
-This script is the best starting point for understanding how to use the library's functions for your own automation needs.
-
----
-
-## Testing
-
-The project uses `pytest` and provides a `Makefile` with convenient targets.
-
-Run the fast smoke test suite (no Moodle service required):
-
-```bash
-make test-unit
-```
-
-Run the Docker-backed integration suite against the local environment:
-
-```bash
-make test-local
-```
-
-Run tests against the staging environment:
-
-```bash
-make test-staging
-```
-
-Run all configured environments:
-
-```bash
-make test
-```
-
-GitHub Actions tests the library on Python 3.9–3.15. Docker integration jobs use the combinations below.
+Unit tests run on Python 3.9 through 3.15. Integration tests run against real
+Moodle containers on the combinations below. The moving development image is
+an early warning and may fail independently of supported releases. Changes to
+the matrix, CI workflow or Compose file trigger the full set.
 
 <!-- moodle-matrix:start -->
 | Moodle | Track | Python | PostgreSQL | Integration tests |
 | --- | --- | --- | --- | --- |
 | 4.5.17 | LTS | 3.9 | 16 | Every PR |
-| 5.0.12 | Legacy | 3.13 | 16 | Weekly / manual |
+| 5.0.12 | Legacy | 3.13 | 16 | Weekly / manual / matrix changes |
 | 5.1.10 | Security | 3.13 | 16 | Every PR |
 | 5.2.6 | Stable | 3.14 | 16 | Every PR |
 | 5.3.2 | LTS | 3.15 | 17 | Every PR |
-| main | Experimental | 3.15 | 17 | Weekly / manual |
+| main | Experimental | 3.15 | 17 | Weekly / manual / matrix changes |
 <!-- moodle-matrix:end -->
+
+## What's next?
+
+The [roadmap](https://github.com/erseco/python-moodle/blob/main/docs/roadmap-plan.md)
+tracks SCORM replacement with verified attempt retention, backups and restores,
+quizzes, H5P and eXeLearning. These are proposed capabilities.
 
 ## Development
 
-Use the Makefile to format code, run linters, or build the documentation:
-
 ```bash
-make format   # run black and isort
-make lint     # run static analysis
-make docs     # build the MkDocs site
+python -m pip install -e ".[dev]"
+make test-unit
+make lint
+make docs
+make upd
+make test-local
 ```
 
----
-
-## Documentation
-
-Documentation is generated with [Zensical](https://zensical.org/) using the Material theme and published automatically to the `gh-pages` branch.
-Every push to `main` builds the API reference and CLI guide from the source code and makes it available via GitHub Pages.
-
-To build the documentation locally (requires Python 3.10+):
-
-```bash
-pip install zensical 'mkdocstrings[python]'
-zensical build
-```
-
-The rendered site will be available under the `site/` directory.
-
----
-
-## Contribution
-
-Contributions are welcome! Please follow the guidelines outlined in **[AGENTS.md]**. Key principles include:
-
--   All code, comments, and documentation must be in **English**.
--   Code must be formatted with `black` and linted with `flake8`.
--   Docstrings must use the Google style; `flake8-docstrings` is configured for this convention.
--   The CLI should be a thin layer over the core library functions.
--   All new features must be accompanied by tests.
-
----
-
-## License
-
-This project is licensed under the [MIT License](./LICENSE).
+Use Docker Compose with a disposable local site for integration tests.
+Follow the [contribution guide](https://github.com/erseco/python-moodle/blob/main/CONTRIBUTING.md)
+and [security policy](https://github.com/erseco/python-moodle/blob/main/SECURITY.md).
+Released under the [MIT license](https://github.com/erseco/python-moodle/blob/main/LICENSE).

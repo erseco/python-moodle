@@ -137,6 +137,7 @@ nav:
       - User: api/user.md
   - Examples: examples.md
   - Recipes: recipes.md
+  - Course provisioning: provisioning.md
   - Enrolments and groups: enrolments.md
   - Reports: reports.md
   - Development: development.md
