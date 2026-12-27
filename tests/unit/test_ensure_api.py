@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock
 
+import pytest
+
 from py_moodle import course as course_module
 from py_moodle import ensure as ensure_pkg
 from py_moodle.ensure import (
@@ -321,6 +323,11 @@ def test_ensure_section_creates_and_renames_when_absent(monkeypatch):
 
     import py_moodle.section as section_module
 
+    monkeypatch.setattr(
+        course_module,
+        "list_courses",
+        MagicMock(return_value=[{"id": COURSE_ID, "format": "topics"}]),
+    )
     created_event = {"name": "section", "fields": {"id": 77, "number": 3}}
     create_spy = MagicMock(return_value=created_event)
     monkeypatch.setattr(section_module, "create_section", create_spy)
@@ -332,7 +339,9 @@ def test_ensure_section_creates_and_renames_when_absent(monkeypatch):
     assert result.status == "created"
     assert result.section == {"id": 77, "name": "New Week"}
     create_spy.assert_called_once()
-    rename_spy.assert_called_once_with(SESSION, BASE_URL, SESSKEY, 77, "New Week")
+    rename_spy.assert_called_once_with(
+        SESSION, BASE_URL, SESSKEY, 77, "New Week", "topics"
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -384,3 +393,48 @@ def test_create_or_update_course_delegates_with_update_true(monkeypatch):
     assert captured["fullname"] == "Intro CS"
     assert captured["category_id"] == 2
     assert captured["create_kwargs"] == {"numsections": 6}
+
+
+@pytest.mark.parametrize("course_format", ["topics", "weeks"])
+def test_section_rename_uses_course_format_callback(monkeypatch, course_format):
+    """Each format accepts only sections owned by courses of that format."""
+    _patch_course(monkeypatch, {"sections": []})
+    get_details = MagicMock(return_value=[{"id": COURSE_ID, "format": course_format}])
+    monkeypatch.setattr(course_module, "list_courses", get_details)
+    monkeypatch.setattr(
+        "py_moodle.section.create_section",
+        MagicMock(return_value={"fields": {"id": 108}}),
+    )
+    ajax = MagicMock(return_value=[{"error": False}])
+    monkeypatch.setattr(ensure_pkg, "request_ajax", ajax)
+    result = ensure_section(
+        SESSION, BASE_URL, SESSKEY, COURSE_ID, name="Week 2", token="token"
+    )
+    assert result.status == "created"
+    get_details.assert_called_once_with(
+        SESSION, BASE_URL, token="token", sesskey=SESSKEY, course_id=COURSE_ID
+    )
+    ajax.assert_called_once()
+    request = ajax.call_args.args[2][0]
+    assert request["methodname"] == "core_update_inplace_editable"
+    assert request["args"] == {
+        "component": f"format_{course_format}",
+        "itemtype": "sectionname",
+        "itemid": "108",
+        "value": "Week 2",
+    }
+
+
+def test_unsupported_format_does_not_create_an_unnamed_section(monkeypatch):
+    """Reject unsupported formats before making any change to the course."""
+    _patch_course(monkeypatch, {"sections": []})
+    monkeypatch.setattr(
+        course_module,
+        "list_courses",
+        MagicMock(return_value=[{"id": COURSE_ID, "format": "singleactivity"}]),
+    )
+    create = MagicMock()
+    monkeypatch.setattr("py_moodle.section.create_section", create)
+    with pytest.raises(ensure_pkg.MoodleSectionError, match="topics or weeks"):
+        ensure_section(SESSION, BASE_URL, SESSKEY, COURSE_ID, name="Week 2")
+    create.assert_not_called()

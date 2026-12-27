@@ -137,6 +137,8 @@ nav:
       - User: api/user.md
   - Examples: examples.md
   - Recipes: recipes.md
+  - Enrolments and groups: enrolments.md
+  - Reports: reports.md
   - Development: development.md
   - Troubleshooting: troubleshooting.md
   - Improvement Roadmap: roadmap-plan.md

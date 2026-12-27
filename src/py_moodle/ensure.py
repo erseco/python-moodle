@@ -371,6 +371,7 @@ def _rename_section(
     sesskey: str,
     section_id: int,
     name: str,
+    course_format: str,
 ) -> bool:
     """Rename a course section via the ``inplace_editable`` AJAX endpoint.
 
@@ -380,6 +381,7 @@ def _rename_section(
         sesskey: Session key for the AJAX call.
         section_id: ID of the section to rename.
         name: New name for the section.
+        course_format: Moodle course format responsible for the rename.
 
     Returns:
         bool: ``True`` when Moodle confirms the rename.
@@ -404,7 +406,7 @@ def _rename_section(
             "index": 0,
             "methodname": "core_update_inplace_editable",
             "args": {
-                "component": "format_topics",
+                "component": f"format_{course_format}",
                 "itemtype": "sectionname",
                 "itemid": str(section_id),
                 "value": name,
@@ -456,7 +458,7 @@ def ensure_section(
         EnsureSectionResult: Typed result with ``status`` of ``"created"`` or
         ``"reused"``.
     """
-    from py_moodle.course import get_course_with_sections_and_modules
+    from py_moodle.course import get_course_with_sections_and_modules, list_courses
     from py_moodle.section import create_section
 
     course = get_course_with_sections_and_modules(
@@ -466,9 +468,24 @@ def ensure_section(
         if section.get("name") == name:
             return EnsureSectionResult(status="reused", section=section)
 
+    # Each Moodle format callback verifies the owning course's format.
+    # Check before creating anything so an unsupported format cannot leave
+    # a new, unnamed section behind.
+    details = list_courses(
+        session, base_url, token=token, sesskey=sesskey, course_id=course_id
+    )
+    course_format = next(
+        (row.get("format") for row in details if row.get("id") == course_id), None
+    )
+    if course_format not in ("topics", "weeks"):
+        raise MoodleSectionError(
+            "Creating named sections requires a topics or weeks course."
+        )
     created = create_section(session, base_url, sesskey, course_id)
     section_id = created.get("fields", {}).get("id")
-    _rename_section(session, base_url, sesskey, section_id, name)
+    if not section_id:
+        raise MoodleSectionError("Moodle did not return the new section ID.")
+    _rename_section(session, base_url, sesskey, section_id, name, course_format)
     return EnsureSectionResult(
         status="created", section={"id": section_id, "name": name}
     )

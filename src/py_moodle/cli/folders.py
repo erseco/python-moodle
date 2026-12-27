@@ -54,7 +54,9 @@ def add_a_folder(
     if files:
         try:
             with status(ctx, "Preparing folder upload..."):
-                context_id = get_course_context_id(ms, course_id)
+                context_id = get_course_context_id(
+                    ms.session, ms.settings.url, course_id
+                )
 
             for file_item in files:
                 with upload_progress(ctx, file_item.name) as progress_callback:
