@@ -1,6 +1,6 @@
 # Installation
 
-Use Python 3.9 or later. These commands create an isolated environment on
+Use Python 3.11 or later. These commands create an isolated environment on
 macOS or Linux and install the latest release from PyPI.
 
 ```bash

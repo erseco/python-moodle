@@ -21,4 +21,4 @@ mypy
 isort
 mkdocstrings[python]
 pymdown-extensions
-zensical; python_version >= "3.10"
+zensical
