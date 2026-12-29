@@ -4529,13 +4529,6 @@ returned by the rest of :mod:<code>py_moodle</code> (e.g. <code>course.list_cour
 </ul>
 <p>This module is purely additive: it does not change the return type or
 signature of any existing public function in the library.</p>
-<p>Note on <code>slots</code>:
-    <code>dataclasses.dataclass</code> only accepts the <code>slots</code> keyword argument on
-    Python 3.10+. Since this project supports Python 3.9 as its minimum
-    version, <code>slots=True</code> is applied conditionally (Python 3.10+ only);
-    on Python 3.9 the models remain <code>frozen</code> but without <code>__slots__</code>.
-    This is the documented exception referenced by the issue's acceptance
-    criteria.</p>
 
 
 

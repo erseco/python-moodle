@@ -2324,7 +2324,7 @@ laptop or CI without shell access to the Moodle server or a custom plugin.</p>
 <p><a href="https://pypi.org/project/python-moodle/"><img alt="PyPI" src="https://img.shields.io/pypi/v/python-moodle" /></a>
 <a href="https://pypi.org/project/python-moodle/"><img alt="Downloads" src="https://img.shields.io/pypi/dm/python-moodle" /></a>
 <a href="https://github.com/erseco/python-moodle/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/erseco/python-moodle/actions/workflows/ci.yml/badge.svg" /></a>
-<a href="#compatibility"><img alt="Python" src="https://img.shields.io/badge/Python-3.9%E2%80%933.15-3776ab" /></a>
+<a href="#compatibility"><img alt="Python" src="https://img.shields.io/badge/Python-3.11%E2%80%933.15-3776ab" /></a>
 <a href="#compatibility"><img alt="Moodle" src="https://img.shields.io/badge/Moodle-4.5%20%7C%205.1%20%7C%205.2%20%7C%205.3-f98012" /></a>
 <a href="https://github.com/erseco/python-moodle/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-blue.svg" /></a></p>
 <p><a href="https://erseco.github.io/python-moodle/">Documentation</a> · <a href="https://erseco.github.io/python-moodle/cli/">CLI reference</a> · <a href="https://erseco.github.io/python-moodle/recipes/">Recipes</a> · <a href="https://github.com/erseco/python-moodle/blob/main/docs/roadmap-plan.md">Roadmap</a></p>
@@ -2490,7 +2490,7 @@ in this local test. Reproduce with <code>python benchmarks/upload.py --size-mib 
 content read. <code>CourseBatch</code> loads the course list once per batch. These
 indexes are scoped to one session. <a href="https://github.com/erseco/python-moodle/blob/main/docs/provisioning.md">Usage and limitations</a>.</p>
 <h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
-<p>Unit tests run on Python 3.9 through 3.15. Integration tests run against real
+<p>Unit tests run on Python 3.11 through 3.15. Integration tests run against real
 Moodle containers on the combinations below. The moving development image is
 an early warning and may fail independently of supported releases. Changes to
 the matrix, CI workflow or Compose file trigger the full set.</p>
@@ -2509,7 +2509,7 @@ the matrix, CI workflow or Compose file trigger the full set.</p>
 <tr>
 <td>4.5.17</td>
 <td>LTS</td>
-<td>3.9</td>
+<td>3.11</td>
 <td>16</td>
 <td>Every PR</td>
 </tr>

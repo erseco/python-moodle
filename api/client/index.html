@@ -4976,8 +4976,7 @@ thread <code>session</code>/<code>base_url</code>/<code>token</code>/<code>sessk
 <li>From explicit settings: <code>MoodleClient(settings)</code>, which lazily wraps
   a :class:<code>MoodleSession</code> (no network I/O happens until the session,
   token or sesskey is actually accessed).</li>
-<li>From an explicit connection: <code>MoodleClient(session=..., base_url=...,
-  token=..., sesskey=...)</code>, for callers who already have these values.</li>
+<li>From an explicit connection: <code>MoodleClient(session=..., base_url=..., token=..., sesskey=...)</code>, for callers who already have these values.</li>
 <li>From environment/profile: :meth:<code>MoodleClient.from_env</code>, which reuses
   :func:<code>py_moodle.settings.load_settings</code> and the cached,
   thread-safe :meth:<code>MoodleSession.get</code>.</li>
