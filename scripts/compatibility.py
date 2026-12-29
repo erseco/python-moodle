@@ -7,7 +7,7 @@ from pathlib import Path
 
 # Moodle tag, Python, PostgreSQL, support track.
 TARGETS = (
-    ("4.5.17", "3.9", "16", "LTS"),
+    ("4.5.17", "3.11", "16", "LTS"),
     ("5.0.12", "3.13", "16", "Legacy"),
     ("5.1.10", "3.13", "16", "Security"),
     ("5.2.6", "3.14", "16", "Stable"),

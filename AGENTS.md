@@ -155,7 +155,7 @@ feature modules, and do not put Moodle logic in the CLI.
 The suite has two layers (see `docs/development.md` for the full contract):
 
 * **Unit tests — `tests/unit/`**: no Moodle instance, no network, no Docker. They run
-  on every push across Python 3.9–3.13 (`make test-unit` / `pytest tests/unit`). New
+  on every push across Python 3.11–3.15 (`make test-unit` / `pytest tests/unit`). New
   behavior in the library, CLI, `http.py`, transports, or `compat.py` MUST have unit
   tests here, mocking HTTP with the `StubSession`/`StubResponse` patterns already in
   `tests/unit/test_http.py` / `test_transport.py`. Brittle HTML parsing is covered by

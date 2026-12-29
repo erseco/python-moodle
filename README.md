@@ -13,7 +13,7 @@ laptop or CI without shell access to the Moodle server or a custom plugin.
 [![PyPI](https://img.shields.io/pypi/v/python-moodle)](https://pypi.org/project/python-moodle/)
 [![Downloads](https://img.shields.io/pypi/dm/python-moodle)](https://pypi.org/project/python-moodle/)
 [![CI](https://github.com/erseco/python-moodle/actions/workflows/ci.yml/badge.svg)](https://github.com/erseco/python-moodle/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/Python-3.9%E2%80%933.15-3776ab)](#compatibility)
+[![Python](https://img.shields.io/badge/Python-3.11%E2%80%933.15-3776ab)](#compatibility)
 [![Moodle](https://img.shields.io/badge/Moodle-4.5%20%7C%205.1%20%7C%205.2%20%7C%205.3-f98012)](#compatibility)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/erseco/python-moodle/blob/main/LICENSE)
 
@@ -153,7 +153,7 @@ indexes are scoped to one session. [Usage and limitations](https://github.com/er
 
 ## Compatibility
 
-Unit tests run on Python 3.9 through 3.15. Integration tests run against real
+Unit tests run on Python 3.11 through 3.15. Integration tests run against real
 Moodle containers on the combinations below. The moving development image is
 an early warning and may fail independently of supported releases. Changes to
 the matrix, CI workflow or Compose file trigger the full set.
@@ -161,7 +161,7 @@ the matrix, CI workflow or Compose file trigger the full set.
 <!-- moodle-matrix:start -->
 | Moodle | Track | Python | PostgreSQL | Integration tests |
 | --- | --- | --- | --- | --- |
-| 4.5.17 | LTS | 3.9 | 16 | Every PR |
+| 4.5.17 | LTS | 3.11 | 16 | Every PR |
 | 5.0.12 | Legacy | 3.13 | 16 | Weekly / manual / matrix changes |
 | 5.1.10 | Security | 3.13 | 16 | Every PR |
 | 5.2.6 | Stable | 3.14 | 16 | Every PR |

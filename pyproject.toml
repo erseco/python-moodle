@@ -1,7 +1,6 @@
 [build-system]
 requires = [
-    "setuptools>=82.0.1; python_version < '3.10'",
-    "setuptools>=83.0.0; python_version >= '3.10'",
+    "setuptools>=83.0.0",
     "wheel",
     "setuptools_scm",
 ]
@@ -13,7 +12,7 @@ dynamic = ["version"]
 description = "Python CLI and library to automate Moodle via web sessions, CAS/SSO, course management and SCORM uploads"
 readme = "README.md"
 authors = [{ name = "Ernesto Serrano", email = "info@ernesto.es" }]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 keywords = ["moodle", "lms", "cli", "automation", "scorm", "cas", "sso", "education", "elearning", "web-scraping"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -22,8 +21,6 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -56,7 +53,7 @@ dev = [
     "isort",
     "mkdocstrings[python]",
     "pymdown-extensions",
-    "zensical; python_version >= '3.10'",
+    "zensical",
 ]
 
 [project.urls]

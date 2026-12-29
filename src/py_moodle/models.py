@@ -15,41 +15,27 @@ Each model exposes a ``from_moodle(data: dict)`` classmethod that:
 
 This module is purely additive: it does not change the return type or
 signature of any existing public function in the library.
-
-Note on ``slots``:
-    ``dataclasses.dataclass`` only accepts the ``slots`` keyword argument on
-    Python 3.10+. Since this project supports Python 3.9 as its minimum
-    version, ``slots=True`` is applied conditionally (Python 3.10+ only);
-    on Python 3.9 the models remain ``frozen`` but without ``__slots__``.
-    This is the documented exception referenced by the issue's acceptance
-    criteria.
 """
 
 from __future__ import annotations
 
-import sys
 from dataclasses import dataclass, field, fields
 from typing import Any, Dict, List, Optional, Type, TypeVar
 
 T = TypeVar("T")
 
-_SLOTS_SUPPORTED = sys.version_info >= (3, 10)
-
 
 def _frozen_model(cls: Type[T]) -> Type[T]:
-    """Apply frozen (and, where supported, slotted) dataclass semantics.
+    """Apply frozen, slotted dataclass semantics.
 
     Args:
         cls: The plain class to turn into a dataclass.
 
     Returns:
-        Type[T]: The class decorated with ``@dataclass(frozen=True)``, plus
-        ``slots=True`` on Python 3.10+ where the ``dataclass`` decorator
-        supports that keyword argument.
+        Type[T]: The class decorated with
+        ``@dataclass(frozen=True, slots=True)``.
     """
-    if _SLOTS_SUPPORTED:
-        return dataclass(frozen=True, slots=True)(cls)
-    return dataclass(frozen=True)(cls)
+    return dataclass(frozen=True, slots=True)(cls)
 
 
 class ModelValidationError(Exception):
